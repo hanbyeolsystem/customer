@@ -27,8 +27,16 @@ assert.equal(pick([1, 1, 4], "r5").unused, 3);
 // 2,4,4,8 -> SHR: 층1(2TB x4 -> 3x2=6) + 층2(2TB x3 -> 2x2=4) + 층3(4TB x1 -> 미사용 4) = 10 사용, 4 미사용
 assert.equal(pick([2, 4, 4, 8], "shr").usable, 10);
 assert.equal(pick([2, 4, 4, 8], "shr").unused, 4);
-// SHR-2: 층1(4개 -> 2x2=4) + 층2(3개 -> 1x2=2) + 층3(1개 -> 미사용 4) = 6
-assert.equal(pick([2, 4, 4, 8], "shr2").usable, 6);
+// SHR-2: 층1(4개 -> 2x2=4), 층2(3개)와 층3(1개)은 4개가 안 돼 미사용 = 4 사용, 10 미사용
+assert.equal(pick([2, 4, 4, 8], "shr2").usable, 4);
+assert.equal(pick([2, 4, 4, 8], "shr2").unused, 10);
+// 4,8,8,8 -> SHR-2 는 8TB (큰 디스크 3개의 남는 4TB 층은 못 씀), SHR 은 20TB
+assert.equal(pick([4, 8, 8, 8], "shr2").usable, 8);
+assert.equal(pick([4, 8, 8, 8], "shr2").unused, 12);
+assert.equal(pick([4, 8, 8, 8], "shr").usable, 20);
+// RAID 0 은 용량이 달라도 전부 합친다
+assert.equal(pick([4, 8], "r0").usable, 12);
+assert.equal(pick([4, 8], "r0").unused, 0);
 
 // 개수 조건
 assert.equal(pick([4], "shr").usable, 4);          // 1개는 Basic 과 같음

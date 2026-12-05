@@ -4,7 +4,8 @@ export const MAX_BAYS = 12;
 
 type Row = { key: string; name: string; note: string; usable: number; protect: number; unused: number; ok: boolean; why?: string };
 
-/** 층 계산: 오름차순 용량 배열에서 (디스크수 - parity) x 층두께 합 */
+/** 층 계산: 오름차순 용량 배열에서 (디스크수 - parity) x 층두께 합.
+ *  층 하나를 만들려면 디스크가 parity x 2 개 이상 걸쳐야 한다(SHR 2개, SHR-2 4개). 모자란 층은 못 쓴다. */
 function layered(sizes: number[], parity: number): { usable: number; unused: number } {
   const s = [...sizes].sort((a, b) => a - b);
   let usable = 0, unused = 0, prev = 0;
@@ -12,8 +13,8 @@ function layered(sizes: number[], parity: number): { usable: number; unused: num
     const thick = s[i] - prev;
     const count = s.length - i;
     if (thick > 0) {
-      if (count > parity) usable += (count - parity) * thick;
-      else unused += count * thick; // 보호할 짝이 없는 층은 못 쓴다
+      if (count >= parity * 2) usable += (count - parity) * thick;
+      else unused += count * thick; // 디스크 수가 모자란 층은 못 쓴다
     }
     prev = s[i];
   }
@@ -34,7 +35,7 @@ export function calcRaid(sizes: number[]): Row[] {
     row("shr2", "SHR-2", "디스크 2개 고장 허용", shr2.usable, shr2.unused, n >= 4, n < 4 ? "디스크 4개부터" : undefined),
     row("basic", "Basic", "디스크 하나씩 따로 · 보호 없음", total, 0, n >= 1),
     row("jbod", "JBOD", "전부 이어 붙임 · 보호 없음", total, 0, n >= 2, n < 2 ? "디스크 2개부터" : undefined),
-    row("r0", "RAID 0", "속도 우선 · 보호 없음", n * min, total - n * min, n >= 2, n < 2 ? "디스크 2개부터" : undefined),
+    row("r0", "RAID 0", "속도 우선 · 보호 없음", total, 0, n >= 2, n < 2 ? "디스크 2개부터" : undefined),
     row("r1", "RAID 1", "똑같이 복제 · 1개 고장 허용", min, total - min * n, n >= 2, n < 2 ? "디스크 2개부터" : undefined),
     row("r5", "RAID 5", "1개 고장 허용", (n - 1) * min, total - n * min, n >= 3, n < 3 ? "디스크 3개부터" : undefined),
     row("r6", "RAID 6", "2개 고장 허용", (n - 2) * min, total - n * min, n >= 4, n < 4 ? "디스크 4개부터" : undefined),
