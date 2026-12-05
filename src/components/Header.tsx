@@ -25,7 +25,15 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   // 홈 표지는 사진이 헤더 뒤까지 올라오므로, 맨 위에서는 헤더를 투명하게 두고 글씨를 희게 쓴다
-  const overHero = usePathname() === "/" && !scrolled && !open && !drop;
+  const pathname = usePathname();
+  // 화면이 바뀌면 메뉴를 닫는다. 헤더 밖(하단 고정 바, 뒤로 가기)에서 이동해도 펼친 메뉴가 남지 않게.
+  const [seenPath, setSeenPath] = useState(pathname);
+  if (seenPath !== pathname) {
+    setSeenPath(pathname);
+    setOpen(false);
+    setDrop(null);
+  }
+  const overHero = pathname === "/" && !scrolled && !open && !drop;
   const close = () => {
     setOpen(false);
     setDrop(null);
