@@ -16,7 +16,7 @@ import { businessId, site } from "@/data/site";
 // 홈 타이틀에 지역을 넣는다. "한별시스템" 단독 검색은 동명의 서울 에어커튼 업체가 상위를
 // 차지하고 있어, 지역+서비스 조합("대구 나스", "대구 복합기 렌탈")이 실제 유입 경로다.
 export const metadata: Metadata = {
-  title: { absolute: "한별시스템 - 대구 기업 데이터 관리·NAS 구축·사내 AI 도입" },
+  title: { absolute: "한별시스템 - 대구 NAS 구축·컴퓨터 렌탈·사내 AI 도입" },
   description: site.shortDescription,
   alternates: { canonical: "/" },
   openGraph: {
@@ -34,7 +34,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={businessDetailLd} />
-      <JsonLd data={webPageLd({ path: "/", name: "한별시스템 - 대구 기업 데이터 관리·NAS 구축·사내 AI 도입", mainEntityId: businessId })} />
+      <JsonLd data={webPageLd({ path: "/", name: "한별시스템 - 대구 NAS 구축·컴퓨터 렌탈·사내 AI 도입", mainEntityId: businessId })} />
       {/* 홈 = 번호 붙은 섹션 8장. 순서가 곧 번호(SlideHead no)다. 바꾸면 번호도 같이. 스냅·고정 높이 없음(2026-09-08). */}
       <Hero />
       <CoreServices />

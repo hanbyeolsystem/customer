@@ -18,6 +18,18 @@ export const coreServices = [
     cta: "NAS 구축 보기",
     color: "blue",
   },
+  // 컴퓨터 두 칸(2026-12-06): 사장님 주력이 NAS·컴퓨터인데 홈에서 /rental/pc/ 로 가는 링크가 없어 구글이 그 주소를 몰랐다.
+  // 금액은 rental-prices.ts 의 세트 값과 같아야 한다.
+  {
+    icon: "monitor",
+    badge: "PC RENTAL",
+    title: "컴퓨터 임대·렌탈",
+    summary: "사무용 데스크탑과 모니터 세트가 월 40,000원부터(VAT 별도). 하는 일에 맞춘 사양으로 설치합니다.",
+    items: ["데스크탑 + 모니터 세트", "설치·초기 세팅 방문", "고장 수리 포함", "듀얼 모니터 구성"],
+    href: "/rental/pc",
+    cta: "컴퓨터 렌탈 보기",
+    color: "emerald",
+  },
   {
     icon: "shield",
     badge: "ESSENTIAL",
@@ -27,6 +39,16 @@ export const coreServices = [
     href: "/nas#backup",
     cta: "백업 방식 알아보기",
     color: "indigo",
+  },
+  {
+    icon: "wrench",
+    badge: "PC REPAIR",
+    title: "컴퓨터 출장 수리",
+    summary: "부팅이 안 되거나 느려진 사무실 컴퓨터를 방문해서 고칩니다. 달서구·성서공단, 대구·경북 당일 가능.",
+    items: ["부팅 불량·블루스크린", "속도 저하 점검", "원격으로 먼저 확인", "관리 거래처는 출장비 없음"],
+    href: "/support/pc-repair",
+    cta: "컴퓨터 수리 보기",
+    color: "red",
   },
   {
     icon: "settings",

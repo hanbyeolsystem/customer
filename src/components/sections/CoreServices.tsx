@@ -2,7 +2,7 @@ import Link from "next/link";
 import { coreServices } from "@/data/services";
 import { SlideHead } from "./SlideHead";
 
-/* 02 하는 일. 아이콘 타일·배지·카드 그림자 없이 선과 글자만으로 네 가지를 나열한다. */
+/* 02 하는 일. 아이콘 타일·배지·카드 그림자 없이 선과 글자만으로 나열한다(짝수 개여야 2열이 맞는다). */
 export function CoreServices() {
   return (
     <section id="services" className="hb-slide bg-[var(--bg)] py-16 lg:py-24">

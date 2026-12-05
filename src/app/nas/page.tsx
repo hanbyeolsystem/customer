@@ -112,7 +112,7 @@ export default function NasPage() {
       <JsonLd data={serviceJsonLd} />
       <JsonLd data={pageJsonLd} />
       <PageHeader
-        badge="NAS · 시놀로지 공식 대리점"
+        badge="대구 NAS 구축 · 시놀로지 공식 대리점"
         title="데이터가 멈추면 업무도 멈춥니다"
         description="직원 PC에 흩어진 자료를 NAS 한 대에 모으고 밤마다 백업합니다. 대구·경북 100건 넘게 설치했습니다."
       />

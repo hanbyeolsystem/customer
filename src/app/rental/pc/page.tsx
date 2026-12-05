@@ -18,12 +18,13 @@ const CASES = ["office-pc-rental", "site-office-pc-vfm351ci", "daegu-office-alli
 const POSTS = ["224022745105", "223866251624", "223810375737"];
 
 export const metadata: Metadata = {
-  title: "대구 컴퓨터 렌탈 - 사무용 PC·모니터 월 4만원부터",
-  description: `대구 사무용 컴퓨터 렌탈, 데스크탑+모니터 세트 ${SET.price}(VAT 별도). 설치·초기 세팅 방문과 고장 수리를 포함합니다.`,
+  title: "대구 컴퓨터 렌탈·임대 - 사무용 PC·모니터 월 4만원부터",
+  description: `대구 사무용 컴퓨터 렌탈(PC 임대), 데스크탑+모니터 세트 ${SET.price}(VAT 별도). 설치·초기 세팅 방문과 고장 수리 포함.`,
   alternates: { canonical: "/rental/pc/" },
 };
 
 const faq = [
+  { q: "컴퓨터 임대와 렌탈은 다른가요?", a: `같은 서비스입니다. 부르는 이름만 달라요. 매달 정해진 금액을 내고 사무실 컴퓨터를 쓰는 방식이고, 데스크탑과 모니터 세트가 ${SET.price}(VAT 별도)입니다.` },
   { q: "집에서 쓸 컴퓨터도 렌탈되나요?", a: "사무실 컴퓨터만 렌탈합니다. 가정용 컴퓨터 렌탈은 하지 않습니다." },
   { q: "사무용 컴퓨터 렌탈은 월 얼마인가요?", a: `데스크탑과 모니터 세트가 ${SET.price}, VAT 별도입니다. 데스크탑 35,000원에 모니터 5,000원을 더한 값이에요. 하는 일에 맞춰 사양을 정하기 때문에 구성에 따라 금액이 달라질 수 있습니다.` },
   { q: "고장 나면 어떻게 하나요?", a: "고장 수리는 렌탈에 들어 있어 수리 기사를 따로 찾을 필요가 없습니다. 본체에 수리 연락처 스티커를 붙여 두니 그 번호로 전화 주세요. 원격으로 먼저 보고 안 되면 방문합니다." },
@@ -51,7 +52,7 @@ export default function RentalPcPage() {
       <JsonLd data={service} />
       <JsonLd data={webPageLd({ path: "/rental/pc/", name: "사무용 컴퓨터 렌탈", mainEntityId: serviceId("/rental/pc/") })} />
       <PageHeader
-        badge="컴퓨터 렌탈"
+        badge="대구 컴퓨터 임대·렌탈"
         title="사무실 컴퓨터, 사지 말고 렌탈로"
         description={`데스크탑+모니터 세트 ${SET.price}(VAT 별도). 하는 일에 맞춘 사양으로 설치하고, 고장 나면 고쳐 드립니다.`}
         back="/rental"

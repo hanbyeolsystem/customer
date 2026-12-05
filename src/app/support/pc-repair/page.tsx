@@ -98,7 +98,7 @@ export default function PcRepairPage() {
       <JsonLd data={service} />
       <JsonLd data={webPageLd({ path: PATH, name: String(metadata.title), description: metadata.description ?? undefined, mainEntityId: serviceId(PATH) })} />
       <PageHeader
-        badge="컴퓨터 수리 · 달서구·성서공단 출장"
+        badge="대구 컴퓨터 수리 · 달서구·성서공단 출장"
         title="사무실 컴퓨터가 멈췄을 때"
         description="부팅 불량, 느려짐, 블루스크린. 원격으로 먼저 보고, 안 되면 대구·경북은 당일 갑니다."
         back="/support"

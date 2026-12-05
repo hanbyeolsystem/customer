@@ -51,12 +51,13 @@ export function PageHeader({
         </Link>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
           {title}
+          {/* badge 는 h1 안에 둔다(2026-12-06): 제목이 표어라 검색어("대구 NAS 구축")가 h1 에 없었다. 모양은 그대로. */}
+          {badge && (
+            <span className="block mt-2.5 font-mono text-[11px] font-semibold leading-normal text-hb-blue-light/85 tracking-[.2em] drop-shadow-none">
+              {badge}
+            </span>
+          )}
         </h1>
-        {badge && (
-          <div className="mt-2.5 font-mono text-[11px] font-semibold text-hb-blue-light/85 tracking-[.2em]">
-            {badge}
-          </div>
-        )}
         {description && (
           <p className="text-base lg:text-lg text-white/85 mt-4 max-w-3xl leading-relaxed drop-shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
             {description}

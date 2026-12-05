@@ -11,9 +11,9 @@ export const site = {
     "대구·경북 500곳의 회사 자료를 18년째 맡고 있습니다. 시놀로지 NAS 판매·설치와 3-2-1 백업, 회사 자료를 밖으로 내보내지 않는 사내 AI, 복합기 임대까지. 고장은 대구·경북 당일 출장, 053-588-7119.",
   // 네이버 서치어드바이저 기준(2026-11-14 URL 검사 경고): og:title 40자, description·og:description 80자 이내.
   // 홈 description 과 전 페이지 기본 og/트위터 카드가 이 둘을 쓴다.
-  ogTitle: "한별시스템 - 대구 기업 NAS·백업·복합기 렌탈",
+  ogTitle: "한별시스템 - 대구 기업 NAS·컴퓨터 렌탈·복합기 임대",
   shortDescription:
-    "대구 한별시스템. 기업 NAS 구축·백업, 사내 AI, 복합기 렌탈, 전산 유지관리를 18년째 한 회사에서 맡습니다. 053-588-7119",
+    "대구 한별시스템. 기업 NAS 구축·백업, 사무용 컴퓨터 임대·수리, 복합기 렌탈, 사내 AI를 18년째 맡습니다. 053-588-7119",
   // 카카오톡·페이스북·구글/AI 카드 미리보기 이미지. public/og.jpg 는
   // scripts/gen-og.mjs 로 만들어 커밋해 둔 실물 사진 카드(1200x630).
   ogImage: { url: "/og.jpg", width: 1200, height: 630, alt: "한별시스템 - 대구 NAS 구축·복합기 렌탈·기업 전산 유지관리 053-588-7119" },
@@ -107,6 +107,7 @@ export const nav: NavItem[] = [
     items: [
       { href: "/nas", label: "NAS 구축·백업", desc: "시놀로지 판매·설치, 3-2-1 백업" },
       { href: "/ai", label: "사내 AI", desc: "회사 자료로 답하는 AI 도우미" },
+      { href: "/rental/pc", label: "컴퓨터 임대·렌탈", desc: "사무용 PC·모니터 월 4만원부터" },
       { href: "/rental", label: "복사기·프린터 임대", desc: "월 정액, 토너·수리 포함" },
       { href: "/network", label: "전산·네트워크 관리", desc: "PC·공유기·랜 공사·유지관리" },
       { href: "/support/pc-repair", label: "컴퓨터 출장 수리", desc: "달서구·성서공단, 대구·경북 당일" },
