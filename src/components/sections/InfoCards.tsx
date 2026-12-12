@@ -34,7 +34,7 @@ export async function InfoCards() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={c.thumb}
-                    alt=""
+                    alt={c.title}
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                   />

@@ -49,6 +49,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ logNo
   const others = Array.from({ length: Math.min(4, same.length - 1) }, (_, k) => same[(i + 1 + k) % same.length]);
   const pageUrl = `${site.url}/blog/${p.logNo}/`;
   let imgN = 0;
+  const ownPhoto = p.blocks.find((b): b is Extract<typeof b, { t: "img" }> => b.t === "img" && b.src.startsWith("/"))?.src;
   // 즉답: 본문 첫 문단들을 그대로 요약으로 쓴다(새로 지어내지 않음). 글 전체가 짧으면 즉답도 짧다.
   const lead = p.blocks.filter((b) => b.t === "p").map((b) => b.text).join(" ").slice(0, 320);
   const answer = `${lead}${lead.length >= 320 ? "…" : ""} (${p.date.replace(/-/g, ".")} 현장. 대구·경북 고객사 500곳+ 를 관리하는 대구광역시 달서구 한별시스템, ${site.phone.main})`;
@@ -84,8 +85,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ logNo
     <>
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbLd([{ name: "현장 블로그", path: "/blog/" }, { name: p.title, path: `/blog/${p.logNo}/` }])} />
-      <PageHeader badge={`${cat?.label ?? p.catLabel} · ${p.date.replace(/-/g, ".")}`} title={p.title} description="" back="/blog" backLabel="현장 블로그" />
+      {/* 머리 사진은 이 글에 실린 사진(사이트에 저장한 것)만. 없으면 사진 없이. 공용 풀은 다른 현장 사진이라 쓰지 않는다. */}
+      <PageHeader badge={`${cat?.label ?? p.catLabel} · ${p.date.replace(/-/g, ".")}`} title={p.title} description="" back="/blog" backLabel="현장 블로그"
+        photo={ownPhoto ? { src: ownPhoto, alt: `${p.title} 현장 사진`, caption: "" } : null} />
       <AnswerBlock
+        photo={null}
         question={`${p.title}, 어떤 내용인가요?`}
         answer={answer}
         facts={[{ label: "분류", value: p.catLabel }, { label: "현장 사진", value: `${p.images}장` }, { label: "작성", value: p.date.replace(/-/g, ".") }]}

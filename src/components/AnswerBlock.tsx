@@ -9,26 +9,31 @@
 //     → 2026-09-12 에 붙인 사진은 p 뒤(오른쪽 칸)에 두어 h2·p 붙어 있는 구조를 깨지 않는다
 //
 // 사진은 질문·답변 글에서 분류를 자동으로 골라 붙고(photos.ts topicPhoto), 스크롤로 들어오면 나타난다.
+// 현장 하나를 다루는 페이지(사례·현장 블로그)는 photo 로 그 현장 사진을 넘기거나 null 로 뺀다.
+// 자동으로 두면 공용 풀에서 다른 현장 사진이 걸린다(2026-12-12 경주 사례에 예천 사진).
 
-import { photoSrcSet, topicPhoto } from "@/lib/photos";
+import { photoSrcSet, topicPhoto, type Photo } from "@/lib/photos";
 
 export function AnswerBlock({
   question,
   answer,
   facts,
+  photo: given,
 }: {
   question: string;
   answer: string;
   facts?: { label: string; value: string }[];
+  /** 생략하면 자동, null 이면 사진 없음 */
+  photo?: Photo | null;
 }) {
-  const photo = topicPhoto(`${question} ${answer}`, `answer:${question}`);
+  const photo = given === undefined ? topicPhoto(`${question} ${answer}`, `answer:${question}`) : given;
 
   return (
     <section className="py-10 lg:py-14 bg-[var(--bg)]">
       <div className="max-w-5xl mx-auto px-4 lg:px-6">
         <div className="bg-[var(--panel)] border border-[var(--line)] rounded-2xl p-6 lg:p-10">
           <div className="grid lg:grid-cols-5 gap-6 lg:gap-9 items-start">
-            <div className="lg:col-span-3">
+            <div className={photo ? "lg:col-span-3" : "lg:col-span-5"}>
               <div className="text-[11px] font-extrabold text-hb-blue tracking-[.18em] mb-3">
                 한 문단 요약
               </div>

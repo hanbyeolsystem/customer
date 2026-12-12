@@ -7,7 +7,7 @@ export function ShortCard({ s, chips = false }: { s: Short; chips?: boolean }) {
     <Link href={`/shorts/${s.slug}/`} className="group flex flex-col border border-[var(--line)] rounded-md overflow-hidden bg-[var(--bg)] hover:border-[var(--ink)] transition">
       <div className="aspect-[1200/630] bg-[var(--panel)] overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={s.thumb || shortFallbackThumb} alt="" width={1200} height={630} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+        <img src={s.thumb || shortFallbackThumb} alt={`${s.title} 영상 썸네일`} width={1200} height={630} loading="lazy" decoding="async" className="h-full w-full object-cover" />
       </div>
       <div className="p-4 flex flex-col gap-2 flex-1">
         <time dateTime={s.date} className="text-[12px] text-[var(--mute)] tabular-nums">{s.date.replace(/-/g, ".")}</time>

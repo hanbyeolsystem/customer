@@ -94,7 +94,7 @@ export function Footer() {
                   <Icon name="phone" className="w-4 h-4 shrink-0 text-hb-blue-light" strokeWidth={2} />
                   {site.phone.main}
                 </a>
-                <div className="text-[11px] text-slate-500 pl-6 mt-0.5">{site.phone.hours}</div>
+                <div className="text-[11px] text-slate-500 pl-6 mt-0.5">{site.phone.hours} · 토·일·공휴일 휴무</div>
               </li>
               <li>
                 <a href={site.phone.mobileHref} className="inline-flex items-center gap-2 hover:text-white transition">
@@ -134,7 +134,7 @@ export function Footer() {
         <div className="pt-8 border-t border-white/10 text-[11px] leading-relaxed text-slate-500">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div>
-              <strong className="text-slate-300">{site.name}</strong> · 대표 {site.address.ceo} · {site.address.street}<br />
+              <strong className="text-slate-300">{site.name}</strong> · 대표 {site.address.ceo} · {site.address.street} (우 {site.address.postalCode})<br />
               사업자등록번호 {site.address.bizNo} · 통신판매업신고 {site.address.mailOrder}
             </div>
             {/* 헤더에서 뺀 페이지(2026-09-15 메뉴 정리)와 즐겨찾기·다크모드 */}
@@ -154,7 +154,7 @@ export function Footer() {
               <ThemeToggle />
             </div>
           </div>
-          <div className="text-center text-slate-600 mt-4">© 2026 Hanbyeol System. All rights reserved.</div>
+          <div className="text-center text-slate-600 mt-4">© 2026 {site.nameEn}. All rights reserved.</div>
         </div>
       </div>
     </footer>

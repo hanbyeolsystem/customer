@@ -1,5 +1,5 @@
 // 폰용 작은 사본(2026-11-15, 모바일 라이트하우스 "이미지가 표시 크기보다 큼").
-// public/cases·public/blog-assets 의 .webp 마다 폭 768px 사본 <이름>-768.webp 를 만들고,
+// public/cases·public/blog-assets·public/hero·public/video(첫 화면 포스터) 의 .webp 마다 폭 768px 사본 <이름>-768.webp 를 만들고,
 // 화면은 photoSrcSet()(src/lib/photos.ts)으로 srcset 에 넣는다. 머리글·바닥글 로고는 brand/logo-96.webp·logo-160.webp(높이 px).
 // 없는 것만 만들므로 prebuild 에서 매번 돌려도 된다(새 사진을 넣고 잊어도 깨진 사본 주소가 생기지 않는다).
 //   node scripts/make-small-photos.mjs          # 없는 것만
@@ -18,7 +18,7 @@ async function write(dst, buf) {
   made++;
 }
 
-for (const dir of ["public/cases", "public/blog-assets"]) {
+for (const dir of ["public/cases", "public/blog-assets", "public/hero", "public/video"]) {
   if (!existsSync(dir)) continue;
   for (const name of readdirSync(dir)) {
     if (!name.endsWith(".webp") || name.endsWith(`-${W}.webp`)) continue;

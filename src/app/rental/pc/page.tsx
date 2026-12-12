@@ -9,10 +9,10 @@ import { rentalPrice } from "@/data/rental-prices";
 import { caseBySlug } from "@/data/cases";
 import { naverPostByNo } from "@/data/naver-posts";
 import { site } from "@/data/site";
-import { breadcrumbLd, daeguGyeongbukServed, monthlyOffer, serviceId, serviceLd, webPageLd } from "@/lib/schema";
+import { breadcrumbLd, daeguDistricts, daeguServed, monthlyOffer, serviceId, serviceLd, webPageLd } from "@/lib/schema";
 
 // 사무용 컴퓨터 렌탈 (2026-09-17 신설 - 대구 컴퓨터 렌탈 검색이 25년 9월 대비 26년 8월 약 4.6배, 전에는 가격표 한 줄뿐이었다).
-// 사실 출처: 금액 = rental-prices.ts, 설치 방식 = cases.ts 3건 + 아래 블로그 글 3편. 계약 기간·교체 주기는 근거가 없어 쓰지 않는다.
+// 사실 출처: 금액 = rental-prices.ts, 설치 방식 = cases.ts 3건 + 아래 블로그 글 3편. 계약 기간(기본 3년)·결제·출장 지역(대구)은 2026-12-12 사장님 확정. 교체 주기는 근거가 없어 쓰지 않는다.
 const SET = rentalPrice("데스크탑 + 모니터 세트");
 const CASES = ["office-pc-rental", "site-office-pc-vfm351ci", "daegu-office-allinone"];
 const POSTS = ["224022745105", "223866251624", "223810375737"];
@@ -27,7 +27,8 @@ const faq = [
   { q: "컴퓨터 임대와 렌탈은 다른가요?", a: `같은 서비스입니다. 부르는 이름만 달라요. 매달 정해진 금액을 내고 사무실 컴퓨터를 쓰는 방식이고, 데스크탑과 모니터 세트가 ${SET.price}(VAT 별도)입니다.` },
   { q: "집에서 쓸 컴퓨터도 렌탈되나요?", a: "사무실 컴퓨터만 렌탈합니다. 가정용 컴퓨터 렌탈은 하지 않습니다." },
   { q: "사무용 컴퓨터 렌탈은 월 얼마인가요?", a: `데스크탑과 모니터 세트가 ${SET.price}, VAT 별도입니다. 데스크탑 35,000원에 모니터 5,000원을 더한 값이에요. 하는 일에 맞춰 사양을 정하기 때문에 구성에 따라 금액이 달라질 수 있습니다.` },
-  { q: "고장 나면 어떻게 하나요?", a: "고장 수리는 렌탈에 들어 있어 수리 기사를 따로 찾을 필요가 없습니다. 본체에 수리 연락처 스티커를 붙여 두니 그 번호로 전화 주세요. 원격으로 먼저 보고 안 되면 방문합니다." },
+  { q: "고장 나면 어떻게 하나요?", a: "고장 수리는 렌탈에 들어 있어 수리 기사를 따로 찾을 필요가 없습니다. 본체에 수리 연락처 스티커를 붙여 두니 그 번호로 전화 주시면 방문해서 고칩니다." },
+  { q: "계약 기간은 얼마나 되나요?", a: "기본 3년입니다. 1년이나 2년으로 하시면 월 금액이 더 붙을 수 있어요. 렌탈료는 카드나 자동이체로 내시면 됩니다." },
   { q: "사양은 어떻게 정하나요?", a: "하는 일을 먼저 듣습니다. 문서 작업 위주면 높은 사양이 필요 없습니다. 포토샵·일러스트를 쓰는 사무실은 그 프로그램이 도는 사양으로 맞춥니다. 듀얼 모니터와 모니터 거치대도 같이 설치합니다." },
   { q: "복합기나 NAS와 같이 할 수 있나요?", a: "됩니다. 공사 현장 사무실에는 PC와 복합기를 같이 넣었어요. 대구 사업체 한 곳은 컴퓨터·프린터·NAS를 한 번 방문으로 설치했습니다." },
 ];
@@ -37,9 +38,9 @@ const service = serviceLd({
   url: `${site.url}/rental/pc/`,
   name: "사무용 컴퓨터 렌탈(임대)",
   serviceType: "사무용 PC·모니터 렌탈",
-  description: `사무실 전용 컴퓨터 렌탈. 데스크탑+모니터 세트 ${SET.price}(VAT 별도). 업무에 맞춘 조립형 PC 사양, 설치·초기 세팅 방문, 고장 수리 포함. 대구·경북 당일 출장 가능.`,
+  description: `사무실 전용 컴퓨터 렌탈. 데스크탑+모니터 세트 ${SET.price}(VAT 별도). 업무에 맞춘 조립형 PC 사양, 설치·초기 세팅 방문, 고장 수리 포함. 대구 전역 당일 출장 가능.`,
   channelUrl: `${site.url}/rental/price/`,
-  areaServed: daeguGyeongbukServed,
+  areaServed: daeguServed,
   offers: [monthlyOffer("데스크탑 + 모니터 세트 렌탈", SET.monthly, SET.note)],
 });
 
@@ -62,7 +63,7 @@ export default function RentalPcPage() {
 
       <AnswerBlock
         question="대구에서 사무용 컴퓨터 렌탈은 월 얼마인가요?"
-        answer={`데스크탑과 모니터 세트가 ${SET.price}, VAT 별도입니다. 데스크탑 35,000원에 모니터 5,000원을 더한 값이에요. 대구 달서구의 한별시스템(${site.phone.main})은 사무실 컴퓨터만 렌탈합니다. 하는 일에 맞춰 조립형 PC 사양을 정하고, 설치와 초기 세팅까지 방문해서 하죠. 고장 수리는 렌탈에 들어 있고 대구 전역과 경북은 당일 출장이 가능합니다.`}
+        answer={`데스크탑과 모니터 세트가 ${SET.price}, VAT 별도입니다. 데스크탑 35,000원에 모니터 5,000원을 더한 값이에요. 대구 달서구의 한별시스템(${site.phone.main})은 사무실 컴퓨터만 렌탈합니다. 하는 일에 맞춰 조립형 PC 사양을 정하고, 설치와 초기 세팅까지 방문해서 하죠. 고장 수리는 렌탈에 들어 있고 대구 전역은 당일 출장이 가능합니다.`}
         facts={[
           { label: "세트", value: SET.price },
           { label: "구성", value: "데스크탑 35,000원 + 모니터 5,000원" },
@@ -83,6 +84,9 @@ export default function RentalPcPage() {
           </p>
           <p className="text-[15px] text-[var(--ink)]/85 leading-relaxed">
             조립이 끝나면 본체에 수리 연락처 스티커를 붙이고, 사무실에서 선정리까지 마친 뒤 넘깁니다. 먼지가 많은 공사 현장 사무실은 먼지가 덜 들어가는 케이스를 골랐습니다.
+          </p>
+          <p className="text-[15px] text-[var(--ink)]/85 leading-relaxed mt-4">
+            설치와 고장 수리 출장은 대구 {daeguDistricts.join("·")} 어디든 갑니다.
           </p>
         </div>
       </section>

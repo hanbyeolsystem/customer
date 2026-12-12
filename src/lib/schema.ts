@@ -86,10 +86,15 @@ export const gyeongbukCities = [
 // 경남은 일정을 잡아 방문하는 지역. 창원 사례가 있고 창녕·마산은 지역 페이지가 있다.
 export const gyeongnamCities = ["창원시", "창원시 마산합포구", "창원시 마산회원구", "창녕군"] as const;
 
-/** 대구 7구 2군 + 경북 주요 시를 areaServed 배열로. 화면 목록과 같은 출처를 쓴다. */
-export const daeguGyeongbukServed = [
+/** 대구 7구 2군만. 컴퓨터·프린터 수리는 대구만 출장 간다(2026-12-12 사장님 확정). NAS·서버는 아래 대구·경북. */
+export const daeguServed = [
   { "@type": "City", name: "대구광역시" },
   ...daeguDistricts.map((d) => ({ "@type": "AdministrativeArea", name: `대구광역시 ${d}` })),
+];
+
+/** 대구 7구 2군 + 경북 주요 시를 areaServed 배열로. 화면 목록과 같은 출처를 쓴다. */
+export const daeguGyeongbukServed = [
+  ...daeguServed,
   { "@type": "AdministrativeArea", name: "경상북도" },
   ...gyeongbukCities.map((c) => ({ "@type": "AdministrativeArea", name: `경상북도 ${c}` })),
   { "@type": "AdministrativeArea", name: "경상남도" },

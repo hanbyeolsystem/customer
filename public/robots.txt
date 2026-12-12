@@ -52,7 +52,8 @@ Allow: /
 User-agent: Perplexity-User
 Allow: /
 
-# Google (Gemini / AI Overviews 학습 허용)
+# Google: Google-Extended 는 Gemini 학습·그라운딩 사용 여부만 정한다.
+# 구글 검색 AI 개요(AI Overviews) 노출은 Googlebot 이 정한다(위 Googlebot 허용).
 User-agent: Google-Extended
 Allow: /
 

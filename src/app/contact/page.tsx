@@ -7,7 +7,7 @@ import { Icon, type IconName } from "@/components/Icon";
 import { businessId, site } from "@/data/site";
 import { isoDateTime, pageUpdatedAt } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
-import { businessDetailLd } from "@/lib/business-ld";
+import { serviceCatalogLd } from "@/lib/business-ld";
 
 export const metadata: Metadata = {
   title: "연락처·찾아오시는 길 - 대구 달서구 한별시스템 053-588-7119",
@@ -88,7 +88,15 @@ const contactFaq = [
   },
   {
     q: "대구 외 지역도 출장 가나요?",
-    a: "대구광역시 전역과 경상북도는 당일 출장, 영남권은 협의 방문, 그 외 전국은 1영업일 대응입니다. 본사가 달서구에 있어 달서구·성서공단은 가장 빠르게 움직입니다. 원격으로 해결되는 증상은 방문 없이 그 자리에서 처리합니다.",
+    a: "NAS·서버는 대구광역시 전역과 경상북도 모두 당일 출장이 가능합니다. 컴퓨터·프린터 수리 출장은 대구만 가요. 영남권은 협의 방문, 그 외 전국은 1영업일 대응입니다. 본사가 달서구에 있어 달서구·성서공단은 가장 빠르게 움직입니다.",
+  },
+  {
+    q: "관리 계약 없이 수리만 불러도 되나요? 출장비는요?",
+    a: "됩니다. 컴퓨터 수리 출장비는 30,000원이고 대구에서만 출장 갑니다. NAS·서버 출장 점검비는 대구 300,000원부터, 경북 400,000원부터예요(VAT 별도). 수리비는 증상을 듣고 방문 전에 먼저 알려 드립니다. 유지관리·렌탈 거래처는 출장비가 없습니다.",
+  },
+  {
+    q: "주말이나 밤에 고장 나면 어떻게 하나요?",
+    a: "영업시간은 평일 09:00~18:00입니다. 주말은 미리 예약해 서로 일정이 맞으면 출장 갑니다. 유지보수 계약 거래처는 영업시간 밖에도 출동해요. 그 밖의 문의는 다음 영업일 오전에 순서대로 연락드립니다.",
   },
   {
     q: "방문하면 주차할 곳이 있나요?",
@@ -99,7 +107,7 @@ const contactFaq = [
 export default function ContactPage() {
   return (
     <>
-      <JsonLd data={businessDetailLd} />
+      <JsonLd data={serviceCatalogLd} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -112,7 +120,7 @@ export default function ContactPage() {
 
       <AnswerBlock
         question="대구 한별시스템 연락처와 위치가 어떻게 되나요?"
-        answer="한별시스템은 대구광역시 달서구 문화회관11안길 22-7 1층에 있으며, 대표전화는 053-588-7119(평일 09:00-18:00)입니다. 2008년 대구 성서공단에서 창업해 18년째 대구·경북 기업의 컴퓨터·복합기 임대와 시놀로지 NAS 구축, 사무실 네트워크 공사를 맡고 있는 IT 업체이며, 사업자등록번호는 514-22-73057입니다. 대표 휴대전화는 010-4585-6890, 이메일은 acapaper78@gmail.com이고 대구·경북은 당일 출장합니다."
+        answer="한별시스템은 대구광역시 달서구 문화회관11안길 22-7 1층에 있으며, 대표전화는 053-588-7119(평일 09:00-18:00)입니다. 2008년 대구 성서공단에서 창업해 18년째 대구·경북 기업의 컴퓨터·복합기 임대와 시놀로지 NAS 구축, 사무실 네트워크 공사를 맡고 있는 IT 업체이며, 사업자등록번호는 514-22-73057입니다. 대표 휴대전화는 010-4585-6890, 이메일은 acapaper78@gmail.com입니다. NAS·서버는 대구·경북 당일, 컴퓨터·프린터 수리는 대구로 출장합니다."
         facts={[
           { label: "대표전화", value: site.phone.main },
           { label: "위치", value: "대구 달서구" },

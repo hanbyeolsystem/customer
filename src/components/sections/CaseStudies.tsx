@@ -9,6 +9,7 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { caseStudies } from "@/data/cases";
 import { SlideHead } from "./SlideHead";
+import { GoogleReviewNote } from "@/components/GoogleReviewNote";
 
 /* 05 현장. 사진은 전부 실제 시공 현장(네이버 블로그 후기 근거). 배지·태그·확대 효과 없이 사진과 한 줄 설명만. */
 export function CaseStudies() {
@@ -65,6 +66,7 @@ export function CaseStudies() {
             </SwiperSlide>
           ))}
         </Swiper>
+        <GoogleReviewNote className="mt-6" />
       </div>
     </section>
   );

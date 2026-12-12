@@ -10,6 +10,7 @@ import { areaFromText } from "@/data/areas";
 import { businessId, site } from "@/data/site";
 import { FaqSection } from "@/components/FaqSection";
 import { AnswerBlock } from "@/components/AnswerBlock";
+import { GoogleReviewNote } from "@/components/GoogleReviewNote";
 import { INSTALL_FEE, RENT_FROM, nasModels, quote, standardQuotes, won } from "@/data/synology";
 import type { CaseStudy } from "@/data/cases";
 import { isoDateTime, pageUpdatedAt } from "@/lib/schema";
@@ -140,14 +141,17 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ slu
   return (
     <>
       <JsonLd data={jsonLd} />
+      {/* 머리 사진은 이 현장 사진만 쓴다. 자동(공용 풀)으로 두면 다른 현장 사진이 맨 위에 걸린다(2026-12-12 수정). */}
       <PageHeader
         badge={`${c.region} · ${c.date.replace("-", ".")} · ${c.industry}`}
         title={c.title}
         description={c.summary}
         back="/cases"
         backLabel="구축 사례"
+        photo={c.images[0] ? { src: c.images[0], alt: `${c.region} ${c.industry} 현장`, caption: "" } : null}
       />
       <AnswerBlock
+        photo={null}
         question={`${c.title}, 어떤 현장이었나요?`}
         answer={[c.summary, c.challenge, c.result].filter(Boolean).join(" ")}
         facts={[
@@ -255,6 +259,7 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ slu
           >
             사진이 더 있는 원문 후기 보기 →
           </a>
+          <GoogleReviewNote className="mt-4" />
         </div>
       </section>
 

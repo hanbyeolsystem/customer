@@ -29,8 +29,10 @@ export function Hero() {
         </h1>
 
         <p className="hb-rise text-[16px] lg:text-[19px] text-white/85 leading-relaxed max-w-xl mb-8 lg:mb-10" style={{ animationDelay: "160ms" }}>
-          대구·경북 500여 개 기업의 데이터를 18년째 {site.name}이 맡고 있습니다.
-          NAS 구축과 백업, 사내 AI 도입, 복합기 임대, 전산 유지관리를 한 회사에서 합니다.
+          {/* 첫 문장에 지역+업종(대구 NAS 구축·컴퓨터 렌탈). h1 은 포지셔닝 표어라 그대로 둔다(2026-12-12 구글 AI 점검) */}
+          대구 NAS 구축·컴퓨터 렌탈·복합기 임대를 한 회사에서 합니다.
+          대구·경북 500곳 넘는 거래처의 자료를 {site.name}이 18년째 맡고 있어요.
+          백업, 사내 AI 도입, 전산 유지관리도 같이 봅니다.
         </p>
 
         {/* 폰·태블릿은 하단 고정 바(전화·원격지원·견적)가 같은 일을 하므로 PC 에서만 보인다 */}

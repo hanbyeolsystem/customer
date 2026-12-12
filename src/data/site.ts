@@ -2,7 +2,8 @@
 
 export const site = {
   name: "한별시스템",
-  nameEn: "HANBYEOL SYSTEM",
+  // 영문 상호는 화면(꼬리말 저작권 줄)과 스키마가 같은 표기 하나를 쓴다(2026-12-12)
+  nameEn: "Hanbyeol System",
   // 포지셔닝(2026-08-26 전환): "NAS 설치 업체"가 아니라 "기업 데이터 관리 + 사내 AI" 회사.
   // 대구에 NAS 설치 업체는 많지만, NAS 위에 사내 전용 AI를 올려 직접 운영해 본 곳은 드물다.
   // 이 문장을 바꾸면 llms.txt(scripts/gen-llms.mjs)와 홈 히어로 문구도 같이 맞출 것.
@@ -33,6 +34,7 @@ export const site = {
     street: "대구광역시 달서구 문화회관11안길 22-7 1층",
     // 도로명 주소만 떼어낸 값 (schema.org PostalAddress.streetAddress 용)
     streetOnly: "문화회관11안길 22-7 1층",
+    postalCode: "42699", // 문화회관11안길 22-7 (장동 868-3) 우편번호. 꼬리말과 스키마가 같이 쓴다
     locality: "달서구",
     region: "대구광역시",
     jibun: "대구광역시 달서구 장동 868-3",
@@ -59,7 +61,8 @@ export const site = {
     // 확인법: 이 주소를 열면 제목이 "한별시스템" 이어야 한다.
     googleMaps: "https://maps.google.com/?cid=3373258657163471743",
     // 후기 남기기(구글 리뷰 작성 화면). 업체가 손님에게 후기를 요청하는 것은 구글이 허용한다.
-    googleReview: "https://search.google.com/local/writereview?placeid=ChIJwwJH6FvlZTURf2u9W-A40C4",
+    // 구글 비즈니스 프로필이 주는 후기 요청 주소. placeid=ChIJwwJH6FvlZTURf2u9W-A40C4 작성 화면으로 넘어간다(2026-12-12 확인).
+    googleReview: "https://g.page/r/CX9rvVvgONAuEBM/review",
     // 네이버 스마트스토어(2026-09-26 시놀로지 22종 등록). 첫 화면 왼쪽 위 "알림받기"로 소식 구독.
     // 푸터와 /nas/buy/ 안내 칸이 이 값을 쓴다.
     smartstore: "https://smartstore.naver.com/hanbyeolsystem",
@@ -110,7 +113,7 @@ export const nav: NavItem[] = [
       { href: "/rental/pc", label: "컴퓨터 임대·렌탈", desc: "사무용 PC·모니터 월 4만원부터" },
       { href: "/rental", label: "복사기·프린터 임대", desc: "월 정액, 토너·수리 포함" },
       { href: "/network", label: "전산·네트워크 관리", desc: "PC·공유기·랜 공사·유지관리" },
-      { href: "/support/pc-repair", label: "컴퓨터 출장 수리", desc: "달서구·성서공단, 대구·경북 당일" },
+      { href: "/support/pc-repair", label: "컴퓨터 출장 수리", desc: "달서구·성서공단, 대구 전역 출장" },
       { href: "/support/printer-repair", label: "프린터·복합기 수리", desc: "브라더·교세라 서비스센터" },
       { href: "/shop", label: "임대 쇼핑몰", desc: "임대 장비 둘러보기" },
     ],

@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 
 /* 히어로 배경 미디어 레이어.
    - SSR/기본: 포스터 이미지 → LCP 안정, CLS 0
@@ -22,6 +22,9 @@ export function HeroBackground({
   /** 이 픽셀 폭 미만에서는 영상을 아예 불러오지 않고 포스터만 쓴다(모바일 데이터 절약). 0 = 항상 재생 */
   minWidth?: number;
 }) {
+  const srcSet = `${posterSrc.replace(/\.webp$/, "-768.webp")} 768w, ${posterSrc} 1280w`;
+  // head 에 미리 받기(예전 next/image priority 가 하던 일). 폭에 맞는 사본 하나만 받는다.
+  preload(posterSrc, { as: "image", imageSrcSet: srcSet, imageSizes: "100vw", fetchPriority: "high" });
   const [showVideo, setShowVideo] = useState(false);
   const [ready, setReady] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -62,13 +65,18 @@ export function HeroBackground({
 
   return (
     <>
-      <Image
+      {/* 첫 화면 가장 큰 그림(LCP). fetchPriority 로 먼저 받고, 폰은 768px 사본(make-small-photos.mjs)을 받는다.
+          next/image 는 정적 export(unoptimized)라 srcset 을 만들지 않아 img 를 직접 쓴다. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
         src={posterSrc}
-        alt={posterAlt}
-        fill
-        priority
+        srcSet={srcSet}
         sizes="100vw"
-        className={`object-cover transition-opacity duration-700 ${
+        alt={posterAlt}
+        loading="eager"
+        decoding="async"
+        fetchPriority="high"
+        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
           ready ? "opacity-0" : "opacity-60"
         }`}
       />

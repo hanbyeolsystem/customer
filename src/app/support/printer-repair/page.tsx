@@ -8,7 +8,7 @@ import { caseBySlug } from "@/data/cases";
 import { naverPostByNo } from "@/data/naver-posts";
 import { rentalPrice } from "@/data/rental-prices";
 import { site } from "@/data/site";
-import { breadcrumbLd, daeguGyeongbukServed, serviceId, serviceLd, webPageLd } from "@/lib/schema";
+import { breadcrumbLd, daeguServed, serviceId, serviceLd, webPageLd } from "@/lib/schema";
 
 // 대구 프린터·복합기 수리(2026-11-15 신설). AI 검색 시험에서 "대구 프린터 수리"는 챗GPT 2/6, 제미나이 1/6 이었다.
 // 사실 출처: 브라더·교세라 서비스센터·대리점 = about 확정 파트너 목록, 브라더 2011년부터·부품 보유 = 블로그 221896036576,
@@ -20,7 +20,7 @@ const ERRORCODE = site.owned.find((u) => u.includes("errorcode"));
 
 export const metadata: Metadata = {
   title: "대구 프린터 수리 - 브라더·교세라 서비스센터, 복합기 출장 수리",
-  description: `대구 달서구 프린터·복합기 수리, 브라더·교세라 서비스센터. 잉크흡수제·헤드 막힘·토너 인식·출력물 줄, 경북까지 당일 출장.`,
+  description: `대구 달서구 프린터·복합기 수리, 브라더·교세라 서비스센터. 잉크흡수제·헤드 막힘·토너 인식·출력물 줄, 대구 전역 당일 출장.`,
   alternates: { canonical: PATH },
 };
 
@@ -64,8 +64,8 @@ const service = serviceLd({
   url: `${site.url}${PATH}`,
   name: "프린터·복합기 수리",
   serviceType: "프린터·복합기 수리(브라더·교세라 서비스센터)",
-  description: `대구 달서구 한별시스템은 브라더코리아·교세라 서비스센터이자 공식 대리점이다. 브라더 프린터는 2011년부터 수리했고 기본 부품을 보유한다. 잉크흡수제 교체, 헤드 교체, 토너·드럼 초기화, 복합기 출장 수리. 매장 방문 또는 대구·경북 당일 출장 가능. ${site.phone.main}.`,
-  areaServed: daeguGyeongbukServed,
+  description: `대구 달서구 한별시스템은 브라더코리아·교세라 서비스센터이자 공식 대리점이다. 브라더 프린터는 2011년부터 수리했고 기본 부품을 보유한다. 잉크흡수제 교체, 헤드 교체, 토너·드럼 초기화, 복합기 출장 수리. 매장 방문 또는 대구 전역 당일 출장 가능(프린터 수리 출장은 대구만). ${site.phone.main}.`,
+  areaServed: daeguServed,
 });
 
 export default function PrinterRepairPage() {
@@ -78,18 +78,18 @@ export default function PrinterRepairPage() {
       <PageHeader
         badge="프린터·복합기 수리 · 브라더·교세라 서비스센터"
         title="프린터가 멈췄을 때"
-        description="작은 프린터는 매장으로 가져오시면 되고, 사무실 복합기는 출장 갑니다. 대구·경북은 당일 출장 가능."
+        description="작은 프린터는 매장으로 가져오시면 되고, 사무실 복합기는 출장 갑니다. 대구 전역은 당일 출장 가능."
         back="/support"
         backLabel="고객지원"
       />
 
       <AnswerBlock
         question="대구에서 프린터나 복합기 수리는 어디에 맡기나요?"
-        answer={`대구 달서구 한별시스템(${site.phone.main})은 브라더코리아와 교세라의 서비스센터이자 공식 대리점입니다. 브라더 프린터는 2011년부터 고쳐 왔어요. 기본 부품을 갖고 있어 가져오신 자리에서 끝나는 경우가 많습니다. 작은 프린터는 매장(${site.address.street})으로 가져오시면 되고, 사무실 복합기는 출장을 갑니다. 대구 전역과 경북은 당일 출장이 가능해요. 렌탈로 쓰는 기기는 수리비와 출장비가 월 정액에 들어 있습니다.`}
+        answer={`대구 달서구 한별시스템(${site.phone.main})은 브라더코리아와 교세라의 서비스센터이자 공식 대리점입니다. 브라더 프린터는 2011년부터 고쳐 왔어요. 기본 부품을 갖고 있어 가져오신 자리에서 끝나는 경우가 많습니다. 작은 프린터는 매장(${site.address.street})으로 가져오시면 되고, 사무실 복합기는 출장을 갑니다. 대구 전역은 당일 출장이 가능해요. 렌탈로 쓰는 기기는 수리비와 출장비가 월 정액에 들어 있습니다.`}
         facts={[
           { label: "서비스센터", value: "브라더·교세라" },
           { label: "브라더 수리", value: "2011년부터" },
-          { label: "출장", value: "대구·경북 당일 가능" },
+          { label: "출장", value: "대구 전역 당일" },
           { label: "렌탈 기기", value: "수리·출장 포함" },
           { label: "운영", value: site.phone.hours },
         ]}

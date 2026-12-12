@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { AnswerBlock } from "@/components/AnswerBlock";
 import { JsonLd } from "@/components/JsonLd";
+import { GoogleReviewNote } from "@/components/GoogleReviewNote";
 import { caseCats, caseStudies } from "@/data/cases";
 import { businessId, site } from "@/data/site";
 import { breadcrumbLd, isoDateTime, webPageLd } from "@/lib/schema";
@@ -70,6 +71,10 @@ export default function CasesPage() {
           { label: "관리 고객사", value: "500곳 이상" },
         ]}
       />
+
+      <div className="max-w-7xl mx-auto px-4 lg:px-6 pb-8">
+        <GoogleReviewNote />
+      </div>
 
       {/* 분류 요약 */}
       <section className="py-8 bg-[var(--panel)] border-y border-[var(--line)]">

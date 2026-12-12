@@ -7,12 +7,13 @@ import { JsonLd } from "@/components/JsonLd";
 import { caseBySlug } from "@/data/cases";
 import { naverPostByNo } from "@/data/naver-posts";
 import { rentalPrice } from "@/data/rental-prices";
-import { site } from "@/data/site";
-import { breadcrumbLd, daeguGyeongbukServed, serviceId, serviceLd, webPageLd } from "@/lib/schema";
+import { businessId, site } from "@/data/site";
+import { breadcrumbLd, daeguDistricts, daeguServed, serviceId, serviceLd, webPageLd } from "@/lib/schema";
 
 // 대구 컴퓨터 수리(2026-11-15 신설). 챗GPT·제미나이·구글 AI 모드에 "대구 달서구 컴퓨터 수리 업체"를 90번 물었을 때
 // 세 곳 모두 한 번도 한별시스템을 꼽지 않았다(전용 페이지가 없었음).
-// 사실 출처: 처리 방식·출장비 = qna pc-as·/support/ FAQ, 증상 = qna pc-*, 사례 = 블로그 222205471118 외. 수리 단가는 근거가 없어 쓰지 않는다.
+// 사실 출처: 출장비 30,000원·윈도우 재설치 50,000원·SSD 교체는 용량별·대구만 출장·방문 수리(원격 수리 안 함) = 2026-12-12 사장님 확정.
+// VAT 포함/별도는 확정 전이라 금액에 VAT 문구를 붙이지 않는다. 증상 = qna pc-*, 사례 = 블로그 222205471118 외.
 const PATH = "/support/pc-repair/";
 const SET = rentalPrice("데스크탑 + 모니터 세트");
 const CASES = ["daegu-office-allinone", "daegu-lan-wiring"];
@@ -20,7 +21,7 @@ const POSTS = ["222205471118", "224467762190"];
 
 export const metadata: Metadata = {
   title: "대구 컴퓨터 수리 - 달서구·성서공단 사무실 출장 수리",
-  description: `달서구·성서공단 사무실 컴퓨터 출장 수리, 부팅 불량·느려짐·블루스크린. 대구·경북 당일 가능하고 관리 거래처는 출장비가 없습니다.`,
+  description: `달서구·성서공단 사무실 컴퓨터 출장 수리. 출장비 30,000원, 윈도우 재설치 50,000원. 대구 전역 방문, 관리 거래처는 출장비가 없습니다.`,
   alternates: { canonical: PATH },
 };
 
@@ -56,11 +57,15 @@ const symptoms = [
 const faq = [
   {
     q: "출장비는 얼마인가요?",
-    a: `유지관리 계약이나 렌탈로 저희가 관리하는 거래처는 출장비가 없습니다. 그 밖의 경우는 증상과 필요한 부품을 듣고 수리비와 함께 먼저 알려 드려요. 원격으로 끝나는 증상이면 출장 자체가 필요 없습니다.`,
+    a: `출장비는 30,000원입니다. 유지관리 계약이나 렌탈로 저희가 관리하는 거래처는 출장비를 받지 않아요. 수리비는 증상과 필요한 부품을 듣고 방문 전에 먼저 알려 드립니다.`,
+  },
+  {
+    q: "자주 하는 수리는 얼마인가요?",
+    a: "윈도우 재설치는 50,000원입니다. SSD 교체는 용량에 따라 금액이 달라요. 지금 증상과 원하시는 용량을 들으면 금액부터 말씀드립니다.",
   },
   {
     q: "당일에 와 주시나요?",
-    a: `대구 전역과 경북은 당일 출장이 가능합니다. 달서구와 성서공단은 사무실과 가까워 가장 빨리 움직여요. 그날 일정에 따라 시간이 달라지니 ${site.phone.main}(${site.phone.hours})로 먼저 확인해 주세요.`,
+    a: `대구 전역은 당일 출장이 가능합니다. 컴퓨터 수리 출장은 대구 안에서만 가요. 달서구와 성서공단은 사무실과 가까워 가장 빨리 움직입니다. 그날 일정에 따라 시간이 달라지니 ${site.phone.main}(${site.phone.hours})로 먼저 확인해 주세요.`,
   },
   {
     q: "수리는 며칠 걸리나요?",
@@ -72,7 +77,7 @@ const faq = [
   },
   {
     q: "프린터나 인터넷이 같이 문제여도 되나요?",
-    a: `됩니다. 컴퓨터, 복합기, NAS, 사무실 인터넷을 한 회사가 봅니다. 어디가 고장인지 몰라도 ${site.phone.main} 한 번호로 연락 주시면 원격으로 먼저 가려 드려요.`,
+    a: `됩니다. 컴퓨터, 복합기, NAS, 사무실 인터넷을 한 회사가 봅니다. 어디가 고장인지 몰라도 ${site.phone.main} 한 번호로 연락 주시면 증상을 듣고 어디부터 볼지 정해 드려요.`,
   },
   {
     q: "고장이 너무 잦은데 방법이 있을까요?",
@@ -85,8 +90,13 @@ const service = serviceLd({
   url: `${site.url}${PATH}`,
   name: "컴퓨터 출장 수리",
   serviceType: "사무실 컴퓨터 출장 수리",
-  description: `대구 달서구·성서공단 사무실 컴퓨터 출장 수리. 부팅 불량, 속도 저하, 블루스크린, 하드 교체와 SSD 이전, 랜섬웨어 초기 대응. 원격 진단 후 대구·경북 당일 출장 가능, 유지관리·렌탈 거래처 출장비 없음. ${site.phone.main}.`,
-  areaServed: daeguGyeongbukServed,
+  description: `대구 달서구·성서공단 사무실 컴퓨터 출장 수리. 부팅 불량, 속도 저하, 블루스크린, 하드 교체와 SSD 이전, 랜섬웨어 초기 대응. 대구 전역 방문 수리, 출장비 30,000원(유지관리·렌탈 거래처는 없음), 윈도우 재설치 50,000원, SSD 교체는 용량별 안내. ${site.phone.main}.`,
+  areaServed: daeguServed,
+  // VAT 포함 여부는 확정 전이라 priceSpecification 을 두지 않는다
+  offers: [
+    { "@type": "Offer", name: "컴퓨터 출장비(대구)", price: 30000, priceCurrency: "KRW", seller: { "@id": businessId } },
+    { "@type": "Offer", name: "윈도우 재설치", price: 50000, priceCurrency: "KRW", seller: { "@id": businessId } },
+  ],
 });
 
 export default function PcRepairPage() {
@@ -100,18 +110,19 @@ export default function PcRepairPage() {
       <PageHeader
         badge="대구 컴퓨터 수리 · 달서구·성서공단 출장"
         title="사무실 컴퓨터가 멈췄을 때"
-        description="부팅 불량, 느려짐, 블루스크린. 원격으로 먼저 보고, 안 되면 대구·경북은 당일 갑니다."
+        description="부팅 불량, 느려짐, 블루스크린. 대구 사무실로 찾아가 고칩니다. 출장비 30,000원."
         back="/support"
         backLabel="고객지원"
       />
 
       <AnswerBlock
         question="대구 달서구·성서공단에서 사무실 컴퓨터가 고장 나면 어디에 맡기나요?"
-        answer={`한별시스템(${site.phone.main})에 전화 주시면 됩니다. 2008년 성서공단에서 컴퓨터 대리점으로 시작했고, 지금은 달서구 문화회관11안길에 있어요. 원격으로 되는 증상은 방문 없이 그 자리에서 처리합니다. 안 되면 출장을 가고, 대구 전역과 경북은 당일 출장이 가능합니다. 부품 교체나 프로그램 문제는 현장에서 그날 끝내는 것이 원칙이에요. 유지관리나 렌탈로 관리 중인 거래처는 출장비가 없고, 그 밖의 수리비는 증상을 듣고 먼저 알려 드립니다.`}
+        answer={`한별시스템(${site.phone.main})에 전화 주시면 됩니다. 2008년 성서공단에서 컴퓨터 대리점으로 시작했고, 지금은 달서구 문화회관11안길에 있어요. 컴퓨터 수리는 사무실로 찾아가서 합니다. 대구 전역은 당일 출장이 가능하고 출장비는 30,000원이에요. 윈도우 재설치는 50,000원, SSD 교체는 용량에 따라 다릅니다. 부품 교체나 프로그램 문제는 현장에서 그날 끝내는 것이 원칙이고요. 유지관리나 렌탈로 관리 중인 거래처는 출장비가 없습니다.`}
         facts={[
           { label: "전화", value: site.phone.main },
-          { label: "출장", value: "대구·경북 당일 가능" },
-          { label: "간단한 수리", value: "현장 당일 처리" },
+          { label: "출장", value: "대구 전역 당일" },
+          { label: "출장비", value: "30,000원" },
+          { label: "윈도우 재설치", value: "50,000원" },
           { label: "관리 거래처", value: "출장비 없음" },
           { label: "시작", value: "2008년 성서공단" },
         ]}
@@ -120,7 +131,7 @@ export default function PcRepairPage() {
       <section className="py-10 lg:py-14 bg-[var(--panel)]">
         <div className="max-w-3xl mx-auto px-4 lg:px-6">
           <h2 className="text-xl lg:text-2xl font-extrabold text-[var(--ink)] mb-2">전화 주시기 전에 확인할 것</h2>
-          <p className="text-[15px] text-[var(--mute)] leading-relaxed mb-6">증상을 정확히 알려 주시면 원격으로 끝날지, 가서 봐야 할지 바로 갈립니다.</p>
+          <p className="text-[15px] text-[var(--mute)] leading-relaxed mb-6">증상을 정확히 알려 주시면 챙겨 갈 부품과 금액을 미리 말씀드릴 수 있습니다. 출장은 대구 {daeguDistricts.join("·")} 어디든 갑니다.</p>
           <div className="space-y-3">
             {symptoms.map((s) => (
               <div key={s.slug} className="bg-[var(--bg)] border border-[var(--line)] rounded-2xl p-5">
@@ -187,11 +198,10 @@ export default function PcRepairPage() {
               <a href={site.phone.mainHref} className="hover:underline">{site.phone.main}</a>
             </div>
             <p className="text-white/85 text-[15px] leading-relaxed mb-4">
-              {site.phone.hours}. 증상과 사무실 위치를 말씀해 주세요. 원격으로 먼저 보려면 아래 원격지원 프로그램을 받아 두시면 됩니다.
+              {site.phone.hours}. 증상과 사무실 위치를 말씀해 주시면 방문 일정과 금액을 먼저 알려 드립니다.
             </p>
             <div className="flex flex-wrap gap-2">
-              <Link href="/support/remote" className="inline-block px-4 py-2 rounded-full bg-white text-hb-primary text-sm font-extrabold hover:bg-hb-blue-soft transition">원격지원 받기</Link>
-              <Link href="/support/as" className="inline-block px-4 py-2 rounded-full border border-white/40 text-white text-sm font-bold hover:bg-white/10 transition">A/S 접수</Link>
+              <Link href="/support/as" className="inline-block px-4 py-2 rounded-full bg-white text-hb-primary text-sm font-extrabold hover:bg-hb-blue-soft transition">A/S 접수</Link>
             </div>
           </div>
           <p className="text-[13px] text-[var(--mute)] mt-4">
