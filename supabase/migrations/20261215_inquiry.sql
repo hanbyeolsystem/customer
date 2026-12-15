@@ -45,3 +45,6 @@ select cron.schedule('hb-inquiry-expire', '27 18 * * *',
 -- 카톡 토큰 유지(매일 03:17 KST)를 옛 contact-to-slack 에서 inquiry 함수로 옮긴다. 사이트는 더 이상 contact-to-slack 을 부르지 않는다.
 select cron.schedule('hb-kakao-keepalive', '17 18 * * *',
   $$select net.http_post(url := 'https://jrzesjgyrvgvwazfajec.supabase.co/functions/v1/inquiry', body := '{"action":"keepalive"}'::jsonb, headers := '{"Content-Type":"application/json"}'::jsonb)$$);
+
+-- 2026-12-16 새 글을 접수관리툴(orders)에도 접수로 넣는다(사장님 "접수관리툴에서 바로 확인"). 그 번호를 기억해 이어 묻기를 붙인다.
+alter table public.hb_inquiries add column if not exists order_seq integer;

@@ -8,9 +8,9 @@ import nodemailer from "npm:nodemailer@6.9.16";
 //
 // POST { action, ... }
 //   list      { page }                    공개. 비밀글은 제목을 가리고 이름은 가운데를 가린다. 연락처·이메일은 안 나간다
-//   write     { kind,title,body,name,company,phone,email,secret,pw,agree,website }  공개. 새 글 → 슬랙 + 카톡
+//   write     { kind,title,body,name,company,phone,email,secret,pw,agree,website }  공개. 새 글 → 접수관리툴(orders) 접수 + 슬랙 + 카톡
 //   read      { no, pw? }                 공개. 비밀글은 pw 필요, 같은 글에 5번 틀리면 10분 잠금
-//   reply     { no, pw, body }            공개. 손님이 이어 묻기(쓴 사람 확인용 pw) → 슬랙 + 카톡, 상태는 다시 답변 대기
+//   reply     { no, pw, body }            공개. 손님이 이어 묻기(쓴 사람 확인용 pw) → 그 접수 요청 내용에 붙임 + 슬랙 + 카톡, 상태는 다시 답변 대기
 //   admin_list / admin_get {no} / answer {no,body} / remove {no}   종합관리툴 관리자 토큰(Bearer)만.
 //             answer 는 손님이 이메일을 남겼으면 "답변이 달렸습니다" 메일(내용은 안 넣음, 이메일은 확인 안 된 주소라서)
 //   keepalive                             pg_cron hb-kakao-keepalive 가 매일 1번. 카톡 토큰 만료 방지
@@ -50,7 +50,7 @@ class Fail extends Error {
 type Row = {
   no: number; kind: string; title: string; body: string; name: string; company: string | null;
   phone: string; email: string | null; is_secret: boolean; pw_hash: string; status: string;
-  fail_count: number; locked_until: string | null; created_at: string; updated_at: string;
+  fail_count: number; locked_until: string | null; created_at: string; updated_at: string; order_seq: number | null;
 };
 
 async function rest(method: string, path: string, body?: unknown, extra: Record<string, string> = {}) {
@@ -229,12 +229,59 @@ async function sendSlack(head: string, lines: string[], path: string, warn: stri
   if (!r.ok) throw new Error(`slack_${r.status}`);
 }
 
-/** 사장님께 카톡 + 슬랙. 카톡이 실패하면 슬랙 글 아래에 이유를 붙인다. 글은 이미 저장됐으니 실패해도 손님에겐 성공 */
-async function notify(head: string, kakao: string, slack: string[], no: number) {
+/** 사장님께 카톡 + 슬랙. 카톡·접수관리툴이 실패하면 슬랙 글 아래에 이유를 붙인다. 글은 이미 저장됐으니 실패해도 손님에겐 성공 */
+async function notify(head: string, kakao: string, slack: string[], no: number, warn: string[] = []) {
   const path = `/support/inquiry/admin/?no=${no}`;
   const k = await sendKakao(kakao, path).then(() => "", (e) => String((e as Error)?.message ?? e));
-  const s = await sendSlack(head, slack, path, k ? [`카톡 안 감: ${k}`] : []).then(() => true, () => false);
+  const s = await sendSlack(head, slack, path, [...warn, ...(k ? [`카톡 안 감: ${k}`] : [])]).then(() => true, () => false);
   return { kakao: !k, slack: s };
+}
+
+// ---------- 접수관리툴(orders) 접수 (2026-12-16 사장님 "게시판 접수가 접수관리툴에 바로") ----------
+const errMsg = (e: unknown) => String((e as Error)?.message ?? e);
+/** 한국 날짜 조각 [YY, MM, DD, YYYY] */
+const kstParts = () => {
+  const d = new Date(Date.now() + 9 * 3600_000).toISOString();
+  return [d.slice(2, 4), d.slice(5, 7), d.slice(8, 10), d.slice(0, 4)];
+};
+
+/** 새 글을 접수로 넣고 [seq_no, 접수번호] 를 준다. 번호 매기는 법은 asms-web/order-new.html 과 같다
+ *  (seq_no = 가장 큰 번호 + 1, order_no = YYMMDD-그날 몇 번째). 같은 번호가 먼저 들어가 있으면 다시 매긴다. */
+async function toAsms(no: number, f: { kind: string; title: string; body: string; name: string; company: string; phone: string; email: string }) {
+  const [yy, mm, dd, yyyy] = kstParts();
+  const prefix = `${yy}${mm}${dd}-`;
+  const mobile = f.phone.replace(/\D/g, "").startsWith("01");
+  for (let i = 0; ; i++) {
+    const [max, today] = await Promise.all([
+      rest("GET", "orders?select=seq_no&order=seq_no.desc&limit=1"),
+      rest("GET", `orders?select=order_no&order_no=like.${encodeURIComponent(prefix + "*")}`),
+    ]);
+    const seq = (max?.[0]?.seq_no ?? 0) + 1;
+    const orderNo = prefix + (today.length + 1);
+    try {
+      // upsert 가 아니라 insert: 접수 화면과 번호가 겹치면 덮어쓰지 않고 실패해서 다시 매긴다
+      await rest("POST", "orders", {
+        seq_no: seq, order_no: orderNo, branch: "대구", status: "접수",
+        cu_name: f.company ? `${f.company} ${f.name}` : f.name,
+        product: `홈페이지 ${f.kind}`, process_date: `${yyyy}/${mm}/${dd}`, receiver: "홈페이지", kind2: "출장",
+        cu_mobile: mobile ? f.phone : "", cu_tel: mobile ? "" : f.phone, cu_mail: f.email,
+        cu_want: `[홈페이지 문의 ${no}번] ${f.title}\n${f.body}\n\n답변 화면: https://한별시스템.kr/support/inquiry/admin/?no=${no}`,
+        attachments: [],
+      });
+      await rest("PATCH", `hb_inquiries?no=eq.${no}`, { order_seq: seq });
+      return [seq, orderNo] as const;
+    } catch (e) {
+      if (i >= 2 || !errMsg(e).startsWith("DB 409")) throw e;
+    }
+  }
+}
+
+/** 손님이 이어 물은 내용을 그 접수의 요청 내용 끝에 붙인다 */
+async function appendAsms(seq: number, body: string) {
+  const [, mm, dd] = kstParts();
+  const cur = (await rest("GET", `orders?seq_no=eq.${seq}&select=cu_want`))?.[0];
+  if (!cur) throw new Error("접수관리툴에서 지워진 접수");
+  await rest("PATCH", `orders?seq_no=eq.${seq}`, { cu_want: `${cur.cu_want ?? ""}\n\n[${mm}/${dd} 손님 이어 묻기] ${body}` });
 }
 
 // ---------- 손님 메일 (답변 알림) ----------
@@ -302,14 +349,20 @@ async function write(p: Record<string, unknown>, ip: string) {
     is_secret: secret, pw_hash: await hashPw(pw), ip_hash: ip || null,
   }, { Prefer: "return=representation" });
 
+  const asms = await toAsms(row.no, { kind, title, body, name, company, phone, email }).then(
+    ([, orderNo]) => ({ orderNo, err: "" }),
+    (e) => ({ orderNo: "", err: errMsg(e) }),
+  );
   const who = `${name}${company ? ` (${company})` : ""} · ${phone}`;
+  const recv = asms.orderNo ? `접수관리툴 접수 ${asms.orderNo}` : "";
   const sent = await notify(
     `새 문의 ${row.no}번 · ${kind}`,
-    `[한별시스템.kr 새 문의] ${row.no}번 · ${kind}${secret ? " · 비밀글" : ""}\n${who}\n${title}`,
-    [`*${title}*${secret ? "  (비밀글)" : ""}`, who, ...(email ? [`메일 ${email}`] : []), "", body.slice(0, 1500)],
+    `[한별시스템.kr 새 문의] ${row.no}번 · ${kind}${secret ? " · 비밀글" : ""}\n${who}\n${title}${recv ? `\n${recv}` : ""}`,
+    [`*${title}*${secret ? "  (비밀글)" : ""}`, who, ...(email ? [`메일 ${email}`] : []), ...(recv ? [recv] : []), "", body.slice(0, 1500)],
     row.no,
+    asms.err ? [`접수관리툴 등록 안 됨: ${asms.err}`] : [],
   );
-  return { ok: true, no: row.no, sent };
+  return { ok: true, no: row.no, sent: { ...sent, asms: !asms.err } };
 }
 
 async function read(p: Record<string, unknown>) {
@@ -330,13 +383,15 @@ async function reply(p: Record<string, unknown>, ip: string) {
   await rateLimit(ip);
   await rest("POST", "hb_inquiry_replies", { inquiry_no: row.no, author: "customer", body, ip_hash: ip || null });
   await rest("PATCH", `hb_inquiries?no=eq.${row.no}`, { status: "wait", updated_at: new Date().toISOString() });
+  const asmsErr = row.order_seq ? await appendAsms(row.order_seq, body).then(() => "", errMsg) : "";
   const sent = await notify(
     `${row.no}번 문의에 손님이 이어 물었습니다`,
     `[한별시스템.kr 이어 묻기] ${row.no}번 · ${row.name} · ${row.phone}\n${body}`,
     [`*${row.title}*`, `${row.name} · ${row.phone}`, "", body.slice(0, 1500)],
     row.no,
+    asmsErr ? [`접수관리툴에 이어 묻기 못 붙임: ${asmsErr}`] : [],
   );
-  return { ok: true, sent };
+  return { ok: true, sent: { ...sent, asms: !asmsErr } };
 }
 
 async function admin(action: string, p: Record<string, unknown>) {

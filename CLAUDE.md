@@ -251,7 +251,8 @@
 - 손님 화면 `/support/inquiry/`(글목록 · `?no=` 글 보기 · `?write=1&kind=quote|as|general` 글쓰기), 견적(`/support/quote/`)·AS(`/support/as/`) 페이지 폼도 같은 글쓰기(`components/InquiryForm.tsx`, 분류만 미리 고름). 검색 제외(noindex, 사이트맵 없음).
 - 사장님 답변 화면 `/support/inquiry/admin/?no=` - 종합관리툴 관리자 계정 로그인. 카톡 링크가 카카오 앱 등록 도메인(이 사이트)에서만 열려서 종합관리툴이 아니라 여기에 둔다.
 - 서버: 함수 `inquiry`(`supabase/functions/inquiry/index.ts`, `--no-verify-jwt`), 표 `hb_inquiries`·`hb_inquiry_replies`(RLS 정책 없음 = 함수만). 분류 3개는 함수 KINDS·표 check·`src/lib/inquiry.ts` KINDS 세 곳이 같아야 한다.
-- 새 글·이어 묻기 → 사장님 카톡 + 슬랙(메일 끔). 답변 → 손님이 이메일을 남겼으면 "답변이 달렸습니다" 메일(내용 없이 링크만). 비밀번호는 PBKDF2, 5번 틀리면 10분 잠금, 같은 IP 1분 1건·하루 10건, 1년 지난 글은 pg_cron `hb-inquiry-expire` 가 지운다.
+- **새 글은 접수관리툴(orders)에도 접수로 들어간다**(2026-12-16 사장님 지시): 상태 접수, 접수자 "홈페이지", 제품 "홈페이지 견적문의/AS문의/일반문의", 번호는 asms-web/order-new.html 과 같은 방식(seq_no 최대+1, YYMMDD-n). hb_inquiries.order_seq 로 이어 묻기를 그 접수 요청 내용(cu_want) 끝에 붙인다. 고객관리(customers)에는 넣지 않는다.
+- 새 글·이어 묻기 → 사장님 카톡 + 슬랙(메일 끔), 카톡에 접수번호도 적는다. 답변 → 손님이 이메일을 남겼으면 "답변이 달렸습니다" 메일(내용 없이 링크만). 비밀번호는 PBKDF2, 5번 틀리면 10분 잠금, 같은 IP 1분 1건·하루 10건, 1년 지난 글은 pg_cron `hb-inquiry-expire` 가 지운다.
 - 카톡 토큰 유지 cron `hb-kakao-keepalive` 도 inquiry 함수를 부른다. 옛 `contact-to-slack` 은 사이트가 더 이상 부르지 않는다(2단계에서 지움).
 
 ## 웹 푸시 알림 (2026-09-29, 외부 유료 서비스 없음)
