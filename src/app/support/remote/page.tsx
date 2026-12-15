@@ -31,13 +31,8 @@ export default function RemoteSupportPage() {
         title="원격 지원 즉시 연결"
         description="한별 전용 원격지원. 두 단계면 끝납니다."
       />
-      <AnswerBlock
-        question="원격 지원은 어떻게 받나요?"
-        answer="한별 전용 원격 프로그램을 내려받아 실행하고 화면에 보이는 숫자를 053-588-7119로 알려 주시면 즉시 접속합니다. 설정 문제, 프로그램 오류, 인쇄 문제 상당수가 원격으로 해결되며 이용자의 동의 하에 요청한 문제 해결 범위로만 작업합니다. 원격으로 안 되는 증상은 대구·경북 당일 출장으로 이어집니다. 관리 고객사 500곳 이상을 원격 우선, 필요 시 방문 방식으로 유지관리하고 있습니다."
-        facts={[{ label: "접속", value: "숫자 전달 즉시" }, { label: "범위", value: "요청한 문제만" }, { label: "안 되면", value: "당일 출장" }, { label: "전화", value: "053-588-7119" }]}
-      />
-
-      <section className="py-12 lg:py-16 bg-[var(--bg)]">
+      {/* 다운로드 카드는 첫 화면에 보여야 한다(2026-12-16 사장님). 즉답 블록은 카드 아래로 */}
+      <section className="pt-6 pb-10 lg:pt-10 lg:pb-14 bg-[var(--bg)]">
         <div className="max-w-3xl mx-auto px-4 lg:px-6">
           {/* Seetrol 단일 다운로드 카드 */}
           <a
@@ -64,7 +59,7 @@ export default function RemoteSupportPage() {
           <h3 className="text-lg lg:text-xl font-extrabold text-[var(--ink)] mb-5">
             진행 순서
           </h3>
-          <div className="bg-[var(--panel)] border border-[var(--line)] rounded-3xl p-6 lg:p-8 mb-10">
+          <div className="bg-[var(--panel)] border border-[var(--line)] rounded-3xl p-6 lg:p-8">
             <ol className="space-y-5">
               {steps.map((body, idx) => (
                 <li key={idx} className="flex gap-4 items-start">
@@ -78,7 +73,17 @@ export default function RemoteSupportPage() {
               ))}
             </ol>
           </div>
+        </div>
+      </section>
 
+      <AnswerBlock
+        question="원격 지원은 어떻게 받나요?"
+        answer="한별 전용 원격 프로그램을 내려받아 실행하고 화면에 보이는 숫자를 053-588-7119로 알려 주시면 즉시 접속합니다. 설정 문제, 프로그램 오류, 인쇄 문제 상당수가 원격으로 해결되며 이용자의 동의 하에 요청한 문제 해결 범위로만 작업합니다. 원격으로 안 되는 증상은 대구·경북 당일 출장으로 이어집니다. 관리 고객사 500곳 이상을 원격 우선, 필요 시 방문 방식으로 유지관리하고 있습니다."
+        facts={[{ label: "접속", value: "숫자 전달 즉시" }, { label: "범위", value: "요청한 문제만" }, { label: "안 되면", value: "당일 출장" }, { label: "전화", value: "053-588-7119" }]}
+      />
+
+      <section className="py-12 lg:py-16 bg-[var(--bg)]">
+        <div className="max-w-3xl mx-auto px-4 lg:px-6">
           {/* 전화 CTA */}
           <div className="bg-gradient-to-br from-hb-primary to-hb-blue text-white rounded-3xl p-7 lg:p-9 text-center shadow-xl">
             <h3 className="text-xl lg:text-2xl font-extrabold mb-2">한별시스템 직통</h3>
