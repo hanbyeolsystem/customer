@@ -247,6 +247,13 @@
 - 첫 화면(Hero): 작은 제목 "대구·경북 기업 전산 18년", 버튼은 전화 + 견적·방문 상담, 원격지원은 버튼 아래 작은 링크. **폰·태블릿(lg 미만)은 본문 버튼을 숨기고 하단 고정 바(MobileBar)가 전화·원격지원·견적을 맡는다.** 본문 버튼을 다시 폰에 보이게 하면 같은 버튼이 두 벌이 된다.
 - 근거 보고서: `고객용사이트/첫화면점검-2026-09-15/첫화면_메뉴_점검.md`
 
+## 문의 게시판 (2026-12-15, 사장님 "견적·AS·일반 문의를 한 게시판에서")
+- 손님 화면 `/support/inquiry/`(글목록 · `?no=` 글 보기 · `?write=1&kind=quote|as|general` 글쓰기), 견적(`/support/quote/`)·AS(`/support/as/`) 페이지 폼도 같은 글쓰기(`components/InquiryForm.tsx`, 분류만 미리 고름). 검색 제외(noindex, 사이트맵 없음).
+- 사장님 답변 화면 `/support/inquiry/admin/?no=` - 종합관리툴 관리자 계정 로그인. 카톡 링크가 카카오 앱 등록 도메인(이 사이트)에서만 열려서 종합관리툴이 아니라 여기에 둔다.
+- 서버: 함수 `inquiry`(`supabase/functions/inquiry/index.ts`, `--no-verify-jwt`), 표 `hb_inquiries`·`hb_inquiry_replies`(RLS 정책 없음 = 함수만). 분류 3개는 함수 KINDS·표 check·`src/lib/inquiry.ts` KINDS 세 곳이 같아야 한다.
+- 새 글·이어 묻기 → 사장님 카톡 + 슬랙(메일 끔). 답변 → 손님이 이메일을 남겼으면 "답변이 달렸습니다" 메일(내용 없이 링크만). 비밀번호는 PBKDF2, 5번 틀리면 10분 잠금, 같은 IP 1분 1건·하루 10건, 1년 지난 글은 pg_cron `hb-inquiry-expire` 가 지운다.
+- 카톡 토큰 유지 cron `hb-kakao-keepalive` 도 inquiry 함수를 부른다. 옛 `contact-to-slack` 은 사이트가 더 이상 부르지 않는다(2단계에서 지움).
+
 ## 웹 푸시 알림 (2026-09-29, 외부 유료 서비스 없음)
 - 손님: 홈 6초 뒤 `components/PushOptIn.tsx` 카드 → [알림 받기]에서만 브라우저 권한 창 → `lib/push.ts` 가 `public/sw.js` 등록·구독 → 함수 `/subscribe`. [괜찮아요]는 14일 숨김. 아이폰은 홈 화면에 추가한 앱에서만 뜬다.
 - 서버: Supabase 함수 `web-push`(jrzesjgyrvgvwazfajec, `--no-verify-jwt`, `npm:web-push`). 소스 `supabase/functions/web-push/index.ts`, 표 `supabase/migrations/20260929_webpush.sql`(RLS 정책 없음 = 함수만).

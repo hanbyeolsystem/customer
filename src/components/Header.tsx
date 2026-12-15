@@ -125,6 +125,11 @@ export function Header() {
             ),
           )}
           <BookmarkButton label="즐겨찾기 추가" below className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md hover:opacity-70 transition" />
+          {/* 즐겨찾기 옆 원격지원(2026-12-16 사장님 요청). 고객지원 메뉴 안에도 있지만 한 번에 누르게 */}
+          <Link href="/support/remote" onClick={close} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md hover:opacity-70 transition">
+            <Icon name="monitor" className="w-4 h-4" strokeWidth={1.8} />
+            원격지원
+          </Link>
         </nav>
 
         {/* 우측: 전화 · 견적 문의 (폰·태블릿은 하단 고정 바가 같은 일을 하므로 메뉴 버튼만) */}

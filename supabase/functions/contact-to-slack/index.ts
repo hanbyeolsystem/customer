@@ -1,6 +1,8 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import nodemailer from "npm:nodemailer@6.9.16";
 
+// ⚠ 2026-12-15 부터 사이트는 이 함수를 부르지 않는다. 견적·AS 폼은 문의 게시판 함수 inquiry 로 옮겼고
+//   카톡 토큰 유지(pg_cron hb-kakao-keepalive)도 inquiry 로 옮겼다. 배포본은 2단계 정리 때 지운다.
 // 한별시스템 홈페이지 상담/AS 폼 -> 슬랙 + 메일 + 카톡(나에게 보내기) 알림 중계.
 // 배포: project jrzesjgyrvgvwazfajec, verify_jwt:false (공개 폼 엔드포인트)
 // 호출: src/lib/contact.ts -> POST { type, fields:[{label,value}] }

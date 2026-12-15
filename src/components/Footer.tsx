@@ -151,6 +151,10 @@ export function Footer() {
               <span className="text-slate-700">·</span>
               <Link href="/terms" className="hover:text-slate-300">이용약관</Link>
               <BookmarkButton className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-white/15 text-slate-400 hover:border-white/40 hover:text-slate-200 transition" />
+              <Link href="/support/remote" className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-white/15 text-slate-400 hover:border-white/40 hover:text-slate-200 transition">
+                <Icon name="monitor" className="w-4 h-4" strokeWidth={1.8} />
+                원격지원
+              </Link>
               <ThemeToggle />
             </div>
           </div>

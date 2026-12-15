@@ -51,8 +51,8 @@ export function CommunityBoard({ initialPosts = [] }: { initialPosts?: Post[] })
     load();
   }, [load]);
 
-  async function submit(body: Partial<Post> & { website?: string }) {
-    if (body.website) return true; // honeypot - 봇이면 조용히 무시
+  async function submit({ website, ...body }: Partial<Post> & { website?: string }) {
+    if (website) return true; // honeypot - 봇이면 조용히 무시. 표에 없는 칸이라 보내면 등록이 실패한다
     const last = Number(localStorage.getItem("hb_comm_last") || 0);
     if (Date.now() - last < 30_000) {
       alert("잠시 후 다시 작성해 주세요. (30초 간격)");

@@ -82,8 +82,9 @@ export default function SupportHub() {
               </Link>
             ))}
           </div>
-          <div className="grid sm:grid-cols-3 gap-3 mt-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
             {[
+              { href: "/support/inquiry", label: "문의 게시판", desc: "견적·AS·일반 문의, 답변도 같은 글에" },
               { href: "/support/pc-repair", label: "컴퓨터 출장 수리", desc: "달서구·성서공단, 대구 전역 출장" },
               { href: "/support/printer-repair", label: "프린터·복합기 수리", desc: "브라더·교세라 서비스센터" },
               { href: "/support/brother", label: "브라더 서비스센터", desc: "2011년부터, 달서구 매장" },

@@ -133,6 +133,7 @@ export const nav: NavItem[] = [
     items: [
       { href: "/support/remote", label: "원격지원" },
       { href: "/support/drivers", label: "드라이버 다운로드" },
+      { href: "/support/inquiry", label: "문의 게시판", desc: "견적·AS·일반 문의, 답변도 같은 글에" },
       { href: "/support/as", label: "A/S 접수" },
       { href: "/support", label: "고객지원 전체" },
     ],
