@@ -42,7 +42,10 @@ async function token(): Promise<string | null> {
 type Row = {
   no: number; kind: string; title: string; name: string; company: string | null; phone: string;
   email: string | null; is_secret: boolean; status: Status; created_at: string; body?: string;
+  ad_word: string | null;
 };
+const AdTag = ({ w }: { w: string | null }) =>
+  w ? <span className="shrink-0 text-[13px] font-bold text-red-600 dark:text-red-400" title={`걸린 말: ${w}`}>광고 의심</span> : null;
 type Api = <T>(action: string, body?: Record<string, unknown>) => Promise<T & { ok: boolean; error?: string }>;
 
 const btn = "inline-flex items-center justify-center h-11 px-5 rounded-md font-bold text-[15px] disabled:opacity-60";
@@ -138,6 +141,7 @@ function AdminList({ api }: { api: Api }) {
               <span className="flex items-center gap-2 text-[15px] font-semibold text-[var(--ink)]">
                 <span className="text-[13px] text-[var(--mute)] w-9 shrink-0">{r.no}</span>
                 <span className="truncate">{r.title}</span>
+                <AdTag w={r.ad_word} />
                 <span className={`ml-auto shrink-0 text-[13px] font-bold ${r.status === "done" ? "text-hb-blue" : "text-amber-700 dark:text-amber-400"}`}>
                   {r.status === "done" ? "완료" : "대기"}
                 </span>
@@ -194,6 +198,7 @@ function Detail({ no, api }: { no: number; api: Api }) {
   const { post, replies } = data;
   const info: [string, React.ReactNode][] = [
     ["분류", `${post.kind}${post.is_secret ? " · 비밀글" : " · 일반글"} · ${post.status === "done" ? "답변 완료" : "답변 대기"}`],
+    ...(post.ad_word ? [["광고 의심", <span key="a" className="text-red-600 dark:text-red-400 font-bold">걸린 말 &quot;{post.ad_word}&quot;. 광고가 맞으면 아래 [글 지우기]</span>] as [string, React.ReactNode]] : []),
     ["이름", `${post.name}${post.company ? ` / ${post.company}` : ""}`],
     ["연락처", <a key="t" href={`tel:${post.phone.replace(/[^0-9+]/g, "")}`} className="text-hb-blue font-bold">{post.phone}</a>],
     ["이메일", post.email ? <a key="m" href={`mailto:${post.email}`} className="text-hb-blue">{post.email}</a> : "없음"],

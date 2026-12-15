@@ -48,3 +48,5 @@ select cron.schedule('hb-kakao-keepalive', '17 18 * * *',
 
 -- 2026-12-16 새 글을 접수관리툴(orders)에도 접수로 넣는다(사장님 "접수관리툴에서 바로 확인"). 그 번호를 기억해 이어 묻기를 붙인다.
 alter table public.hb_inquiries add column if not exists order_seq integer;
+-- 2026-12-16 광고 의심 글: 걸린 말을 남긴다(관리자 목록에 "광고 의심" 표시). 빈칸이면 보통 글
+alter table public.hb_inquiries add column if not exists ad_word text;

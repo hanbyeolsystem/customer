@@ -8,7 +8,7 @@ import nodemailer from "npm:nodemailer@6.9.16";
 //
 // POST { action, ... }
 //   list      { page }                    공개. 비밀글은 제목을 가리고 이름은 가운데를 가린다. 연락처·이메일은 안 나간다
-//   write     { kind,title,body,name,company,phone,email,secret,pw,agree,website }  공개. 새 글 → 접수관리툴(orders) 접수 + 슬랙 + 카톡
+//   write     { kind,title,body,name,company,phone,email,secret,pw,agree,website }  공개. 새 글 → 접수관리툴(orders) 접수 + 슬랙 + 카톡 (광고 의심 글은 접수 안 하고 알림에 표시)
 //   read      { no, pw? }                 공개. 비밀글은 pw 필요, 같은 글에 5번 틀리면 10분 잠금
 //   reply     { no, pw, body }            공개. 손님이 이어 묻기(쓴 사람 확인용 pw) → 그 접수 요청 내용에 붙임 + 슬랙 + 카톡, 상태는 다시 답변 대기
 //   admin_list / admin_get {no} / answer {no,body} / remove {no}   종합관리툴 관리자 토큰(Bearer)만.
@@ -29,6 +29,10 @@ const SITE = "https://xn--bm3bm1i1e348cgwe.kr"; // 한별시스템.kr. 카카오
 const PHONE = "053-588-7119";
 const KINDS = ["견적문의", "AS문의", "일반문의"]; // 한 게시판에서 고른다. 표 check 와 같이 고칠 것
 const PAGE = 20;
+// 광고·스팸 글에 자주 나오는 말(2026-12-16 사장님 "광고 글은 알려줘"). 걸리면 비밀글로 돌리고 접수관리툴엔 안 넣고
+// 알림에 "광고 의심"을 붙인다. 지우는 건 사장님이. 슬롯·트래픽·링크 하나는 NAS·견적 손님도 쓰는 말이라 넣지 않았다
+const AD = /open\.kakao|t\.me\/|bit\.ly|텔레그램|오픈\s?채팅|상위\s?노출|체험단|바이럴|백링크|\bseo\b|검색\s?(순위|최적화)|마케팅\s?(대행|제안|서비스|전문)|(광고|홍보|제휴)\s?(대행|제안|협업|문의드|진행해)|블로그\s?(배포|원고|포스팅|대행)|리뷰\s?(작업|대행)|(플레이스|키워드)\s?(순위|작업)|대출|카지노|토토사이트|바카라|부업|고수익|리딩방/i;
+const adWord = (s: string) => s.match(AD)?.[0] ?? "";
 const WAIT = 8_000; // 바깥 요청 대기 한도. 없으면 슬랙·카톡이 멈출 때 손님 화면도 같이 멈춘다
 
 const cors = {
@@ -51,6 +55,7 @@ type Row = {
   no: number; kind: string; title: string; body: string; name: string; company: string | null;
   phone: string; email: string | null; is_secret: boolean; pw_hash: string; status: string;
   fail_count: number; locked_until: string | null; created_at: string; updated_at: string; order_seq: number | null;
+  ad_word: string | null;
 };
 
 async function rest(method: string, path: string, body?: unknown, extra: Record<string, string> = {}) {
@@ -343,21 +348,24 @@ async function write(p: Record<string, unknown>, ip: string) {
   if (pw.length < 4) throw new Fail("pw");
   await rateLimit(ip);
 
-  const secret = p.secret !== false;
+  const ad = adWord(`${title}\n${body}\n${company}\n${email}`);
+  const secret = ad ? true : p.secret !== false; // 광고 의심은 남들 목록에 제목이 안 보이게
   const [row] = await rest("POST", "hb_inquiries?select=no", {
     kind, title, body, name, company: company || null, phone, email: email || null,
-    is_secret: secret, pw_hash: await hashPw(pw), ip_hash: ip || null,
+    is_secret: secret, pw_hash: await hashPw(pw), ip_hash: ip || null, ad_word: ad || null,
   }, { Prefer: "return=representation" });
 
-  const asms = await toAsms(row.no, { kind, title, body, name, company, phone, email }).then(
-    ([, orderNo]) => ({ orderNo, err: "" }),
-    (e) => ({ orderNo: "", err: errMsg(e) }),
-  );
+  const asms = ad
+    ? { orderNo: "", err: "" }
+    : await toAsms(row.no, { kind, title, body, name, company, phone, email }).then(
+      ([, orderNo]) => ({ orderNo, err: "" }),
+      (e) => ({ orderNo: "", err: errMsg(e) }),
+    );
   const who = `${name}${company ? ` (${company})` : ""} · ${phone}`;
-  const recv = asms.orderNo ? `접수관리툴 접수 ${asms.orderNo}` : "";
+  const recv = ad ? `⚠ 광고 의심("${ad}"), 접수관리툴엔 안 넣음` : asms.orderNo ? `접수관리툴 접수 ${asms.orderNo}` : "";
   const sent = await notify(
-    `새 문의 ${row.no}번 · ${kind}`,
-    `[한별시스템.kr 새 문의] ${row.no}번 · ${kind}${secret ? " · 비밀글" : ""}\n${who}\n${title}${recv ? `\n${recv}` : ""}`,
+    `${ad ? "⚠ 광고 의심 · " : ""}새 문의 ${row.no}번 · ${kind}`,
+    `[한별시스템.kr 새 문의${ad ? " · 광고 의심" : ""}] ${row.no}번 · ${kind}${secret ? " · 비밀글" : ""}\n${who}\n${title}${recv ? `\n${recv}` : ""}`,
     [`*${title}*${secret ? "  (비밀글)" : ""}`, who, ...(email ? [`메일 ${email}`] : []), ...(recv ? [recv] : []), "", body.slice(0, 1500)],
     row.no,
     asms.err ? [`접수관리툴 등록 안 됨: ${asms.err}`] : [],
@@ -398,14 +406,14 @@ async function admin(action: string, p: Record<string, unknown>) {
   if (action === "admin_list") {
     const items = await rest(
       "GET",
-      "hb_inquiries?select=no,kind,title,name,company,phone,email,is_secret,status,created_at,updated_at&order=no.desc&limit=300",
+      "hb_inquiries?select=no,kind,title,name,company,phone,email,is_secret,status,ad_word,created_at,updated_at&order=no.desc&limit=300",
     );
     return { ok: true, items };
   }
   const row = await getRow(no_(p.no));
   if (action === "admin_get") {
-    const { no, kind, title, body, name, company, phone, email, is_secret, status, created_at } = row; // 해시·잠금·IP 는 빼고
-    return { ok: true, post: { no, kind, title, body, name, company, phone, email, is_secret, status, created_at }, replies: await replies(row.no) };
+    const { no, kind, title, body, name, company, phone, email, is_secret, status, ad_word, created_at } = row; // 해시·잠금·IP 는 빼고
+    return { ok: true, post: { no, kind, title, body, name, company, phone, email, is_secret, status, ad_word, created_at }, replies: await replies(row.no) };
   }
   if (action === "answer") {
     const body = str(p.body, 3000);
