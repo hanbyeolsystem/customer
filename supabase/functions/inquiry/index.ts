@@ -11,7 +11,8 @@ import nodemailer from "npm:nodemailer@6.9.16";
 //   write     { kind,title,body,name,company,phone,email,secret,pw,agree,website }  공개. 새 글 → 접수관리툴(orders) 접수 + 슬랙 + 카톡 (광고 의심 글은 접수 안 하고 알림에 표시)
 //   read      { no, pw? }                 공개. 비밀글은 pw 필요, 같은 글에 5번 틀리면 10분 잠금
 //   reply     { no, pw, body }            공개. 손님이 이어 묻기(쓴 사람 확인용 pw) → 그 접수 요청 내용에 붙임 + 슬랙 + 카톡, 상태는 다시 답변 대기
-//   admin_list / admin_get {no} / answer {no,body} / remove {no}   종합관리툴 관리자 토큰(Bearer)만.
+//   admin_list / admin_count / admin_get {no} / answer {no,body} / remove {no}   종합관리툴 관리자 토큰(Bearer)만.
+//             admin_count = 답변 대기 수, 종합관리툴(totalas asms.html) 메뉴 빨간 배지
 //             answer 는 손님이 이메일을 남겼으면 "답변이 달렸습니다" 메일(내용은 안 넣음, 이메일은 확인 안 된 주소라서)
 //   keepalive                             pg_cron hb-kakao-keepalive 가 매일 1번. 카톡 토큰 만료 방지
 // 비밀값: SLACK_WEBHOOK_URL / SMTP_HOST·SMTP_PORT·SMTP_USER·SMTP_PASS / KAKAO_REST_KEY·KAKAO_CLIENT_SECRET
@@ -410,6 +411,8 @@ async function admin(action: string, p: Record<string, unknown>) {
     );
     return { ok: true, items };
   }
+  // 종합관리툴 메뉴 빨간 배지용. 숫자만 돌려준다(연락처는 안 내보냄)
+  if (action === "admin_count") return { ok: true, wait: (await rest("GET", "hb_inquiries?status=eq.wait&select=no")).length };
   const row = await getRow(no_(p.no));
   if (action === "admin_get") {
     const { no, kind, title, body, name, company, phone, email, is_secret, status, ad_word, created_at } = row; // 해시·잠금·IP 는 빼고
@@ -447,7 +450,7 @@ Deno.serve(async (req) => {
     if (action === "read") return json(await read(p));
     if (action === "reply") return json(await reply(p, await ipHash(req)));
     if (action === "keepalive") return json(await keepalive());
-    if (["admin_list", "admin_get", "answer", "remove"].includes(action)) {
+    if (["admin_list", "admin_count", "admin_get", "answer", "remove"].includes(action)) {
       if (!(await adminName(req))) return json({ ok: false, error: "not_admin" }, 403);
       return json(await admin(action, p));
     }
