@@ -23,7 +23,10 @@ async function load(id: string) {
   const q = posts.find((p) => p.parent_id === null && String(p.id) === id);
   if (!q) return null;
   const replies = posts.filter((p) => p.parent_id === q.id).sort((a, b) => a.created_at.localeCompare(b.created_at));
-  return { q, replies };
+  // 이어서 볼 다른 글 2개(순환): 목록 한 곳에서만 링크를 받던 글들이 서로 이어지게
+  const tops = posts.filter((p) => p.parent_id === null);
+  const at = tops.findIndex((p) => p.id === q.id);
+  return { q, replies, others: [...tops.slice(at + 1), ...tops.slice(0, at)].slice(0, 2) };
 }
 
 const titleOf = (q: Post) => q.title?.trim() || q.content.slice(0, 40);
@@ -49,7 +52,7 @@ export default async function CommunityPostPage({ params }: { params: Promise<{ 
   const { id } = await params;
   const d = await load(id);
   if (!d) notFound();
-  const { q, replies } = d;
+  const { q, replies, others } = d;
   const title = titleOf(q);
   const url = `${site.url}/community/${q.id}/`;
   const src = sourceOf(q);
@@ -127,6 +130,13 @@ export default async function CommunityPostPage({ params }: { params: Promise<{ 
                 </Link>
               ))}
             </div>
+            {others.length > 0 && (
+              <ul className="mb-5 space-y-1.5 text-sm">
+                {others.map((p) => (
+                  <li key={p.id}><Link href={`/community/${p.id}/`} className="text-hb-blue hover:underline">{titleOf(p)}</Link></li>
+                ))}
+              </ul>
+            )}
             <div className="flex flex-wrap gap-3">
               <a href={site.phone.mainHref} className="inline-flex items-center justify-center bg-hb-blue text-white font-extrabold text-sm px-5 py-2.5 rounded-xl">전화 {site.phone.main}</a>
               <Link href="/community/" className="inline-flex items-center justify-center border border-[var(--line)] text-[var(--ink)] font-extrabold text-sm px-5 py-2.5 rounded-xl hover:border-hb-blue">

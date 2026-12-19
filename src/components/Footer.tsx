@@ -59,6 +59,7 @@ export function Footer() {
               <li><Link href="/rental/pc" className="hover:text-white transition">컴퓨터 임대·렌탈</Link></li>
               <li><Link href="/support/pc-repair" className="hover:text-white transition">컴퓨터 수리</Link></li>
               <li><Link href="/rental" className="hover:text-white transition">복사기 임대</Link></li>
+              <li><Link href="/rental/printer" className="hover:text-white transition">프린터 임대</Link></li>
               <li><Link href="/network" className="hover:text-white transition">네트워크·랜공사</Link></li>
               <li><Link href="/shop" className="hover:text-white transition">임대 쇼핑몰</Link></li>
               <li><Link href="/cases" className="hover:text-white transition">구축 사례</Link></li>
@@ -76,6 +77,8 @@ export function Footer() {
               <li><Link href="/support/remote" className="hover:text-white transition">원격 지원</Link></li>
               <li><Link href="/support/drivers" className="hover:text-white transition">드라이버 다운로드</Link></li>
               <li><Link href="/support/as" className="hover:text-white transition">AS 접수</Link></li>
+              <li><Link href="/support/brother" className="hover:text-white transition">브라더 서비스센터</Link></li>
+              <li><Link href="/support/supplies" className="hover:text-white transition">토너·소모품 주문</Link></li>
               <li><Link href="/support/quote" className="hover:text-white transition">견적 요청</Link></li>
               <li><Link href="/nas/repair" className="hover:text-white transition">NAS 수리·점검</Link></li>
               <li><Link href="/nas/area" className="hover:text-white transition">출장 지역(경북·경남)</Link></li>

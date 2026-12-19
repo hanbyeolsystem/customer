@@ -101,7 +101,10 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ slu
   if (!c) notFound();
 
   const pageUrl = `${site.url}/cases/${c.slug}/`;
-  const related = caseStudies.filter((x) => x.category === c.category && x.slug !== c.slug).slice(0, 3);
+  // 순환 배정: 앞 3개만 고르면 그 3건만 내부 링크를 받고 나머지 사례가 고립된다
+  const sameCat = caseStudies.filter((x) => x.category === c.category);
+  const at = sameCat.findIndex((x) => x.slug === c.slug);
+  const related = [...sameCat.slice(at + 1), ...sameCat.slice(0, at)].slice(0, 3);
   const area = areaFromText(c.region + " " + c.title);
 
   // 사례는 회사가 수행한 작업 기록이므로 CreativeWork 로 두고, 회사는 @id 참조만 한다.

@@ -57,6 +57,7 @@ export default async function ShortPage({ params }: { params: Promise<{ slug: st
   if (!s) notFound();
 
   const pageUrl = `${site.url}/shorts/${s.slug}/`;
+  const at = shorts.findIndex((x) => x.slug === s.slug);
   const thumbUrl = `${site.url}${s.thumb || shortFallbackThumb}`;
   const graph: object[] = [breadcrumbLd([{ name: "영상 가이드", path: "/shorts/" }, { name: s.title, path: `/shorts/${s.slug}/` }])];
   if (s.youtubeId) {
@@ -193,6 +194,11 @@ export default async function ShortPage({ params }: { params: Promise<{ slug: st
                 {links.map((l) => (
                   <Link key={l.label} href={l.href} className="font-semibold text-[var(--ink)] underline underline-offset-4 decoration-[var(--line)] hover:text-hb-blue hover:decoration-hb-blue">
                     {l.label}
+                  </Link>
+                ))}
+                {[...shorts.slice(at + 1), ...shorts.slice(0, at)].slice(0, 2).map((x) => (
+                  <Link key={x.slug} href={`/shorts/${x.slug}/`} className="font-semibold text-[var(--ink)] underline underline-offset-4 decoration-[var(--line)] hover:text-hb-blue hover:decoration-hb-blue">
+                    {x.title}
                   </Link>
                 ))}
                 <Link href="/shorts/" className="font-semibold text-[var(--ink)] underline underline-offset-4 decoration-[var(--line)] hover:text-hb-blue hover:decoration-hb-blue">
