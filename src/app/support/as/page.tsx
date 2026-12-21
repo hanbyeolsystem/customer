@@ -5,6 +5,7 @@ import { InquiryForm } from "@/components/InquiryForm";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd, webPageLd } from "@/lib/schema";
 import { AnswerBlock } from "@/components/AnswerBlock";
+import { SupplyNotice } from "@/components/SupplyNotice";
 
 // 폼은 문의 게시판 글쓰기(InquiryForm, AS문의를 미리 고름)다. 견적·AS·일반 문의는 한 게시판(/support/inquiry/)에 쌓인다.
 // 페이지 자체를 "use client" 로 만들면 metadata 를 못 내보내 Search Console 이 "중복 페이지"로 거르므로 서버로 둔다.
@@ -22,6 +23,7 @@ export default function AsPage() {
       <PageHeader badge="AS REQUEST" title="AS 접수" description="제품과 증상을 남기시면 문의 게시판에 올라가고 같은 글에 답변을 달아 드립니다." />
       <section className="py-10 lg:py-14 bg-[var(--bg)]">
         <div className="max-w-2xl mx-auto px-4 lg:px-6">
+          <SupplyNotice />
           <InquiryForm kind="AS문의" />
           <p className="mt-6 text-center text-[14px]"><Link href="/support/inquiry/" className="text-hb-blue font-semibold">문의 게시판 글목록 보기</Link></p>
         </div>

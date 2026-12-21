@@ -1,4 +1,4 @@
-// 2026-12-21 사장님 지시 공지. 입고되면 이 파일과 문의 게시판·견적 문의 페이지의 <SupplyNotice /> 두 곳을 지운다.
+// 2026-12-21 사장님 지시 공지. 입고되면 이 파일과 문의 게시판·견적 문의·AS 문의 페이지의 <SupplyNotice /> 세 곳을 지운다.
 export function SupplyNotice() {
   return (
     <aside aria-label="공지" className="mb-6 rounded-md border border-[var(--line)] bg-[var(--panel)] px-5 py-4">
