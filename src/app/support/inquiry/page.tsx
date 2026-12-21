@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { InquiryBoard } from "./InquiryBoard";
+import { SupplyNotice } from "@/components/SupplyNotice";
 
 // 문의 게시판은 검색 제외(손님 상담 글이라). 검색 노출은 커뮤니티·Q&A 가 맡는다.
 // robots.txt 로 막지 말 것(막으면 noindex 를 못 읽는다). 사이트맵에도 넣지 않는다.
@@ -24,6 +25,7 @@ export default function InquiryPage() {
       />
       <section className="py-10 lg:py-14 bg-[var(--bg)]">
         <div className="max-w-4xl mx-auto px-4 lg:px-6">
+          <SupplyNotice />
           {/* 주소의 ?no= · ?write= 를 화면에서 읽는다(정적 사이트) */}
           <Suspense fallback={<p className="text-[var(--mute)]">불러오는 중</p>}>
             <InquiryBoard />
