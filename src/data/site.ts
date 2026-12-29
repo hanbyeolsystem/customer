@@ -87,6 +87,7 @@ export const site = {
   // "이 사이트들도 같은 회사"임을 검색엔진·AI 에 알린다. 새 사이트가 생기면 여기 추가.
   owned: [
     "https://hbsys.kr/",                                        // 한별 임대 쇼핑몰
+    "https://hanbyeolsystem.shop/",                              // 한별 쇼핑몰(카페24). 상호·주소·사업자번호 같음(2026-12-30 확인)
     "https://hanbyeolsystem.github.io/hanbyeol-errorcode/",     // 프린터 에러코드 검색
   ],
 

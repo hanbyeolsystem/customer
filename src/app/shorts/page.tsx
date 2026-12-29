@@ -40,6 +40,7 @@ export default function ShortsIndexPage() {
 
       <section className="py-12 lg:py-16 bg-[var(--bg)]">
         <div className="max-w-6xl mx-auto px-4 lg:px-6">
+          <h2 className="sr-only">영상 목록</h2>
           {shorts.length ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {shorts.map((s) => (
