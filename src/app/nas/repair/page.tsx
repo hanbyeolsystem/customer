@@ -10,7 +10,7 @@ import { breadcrumbLd, webPageLd } from "@/lib/schema";
 export const metadata: Metadata = {
   title: "대구 NAS 수리 - 시놀로지 점검·하드 교체 문의",
   description:
-    "대구 NAS 수리, 전원 불량·접속 불가·디스크 경고·랜섬웨어 의심까지. 유지관리·임대 고객 출장 점검 무료, 신규 대구 30만원·경북 40만원부터(VAT 별도).",
+    "대구 NAS 수리. 전원 불량·접속 불가·디스크 경고 점검. 관리·임대 고객 무료, 신규 대구 30만원·경북 40만원부터(VAT 별도).",
   alternates: { canonical: "/nas/repair/" },
 };
 

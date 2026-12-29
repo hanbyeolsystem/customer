@@ -63,21 +63,21 @@ export default function BlogPage() {
               </h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {items.map((p) => (
-                  <Link key={p.logNo} href={`/blog/${p.logNo}`} className="group bg-[var(--panel)] border border-[var(--line)] rounded-2xl overflow-hidden hover:border-hb-blue hover:shadow-lg transition flex flex-col">
+                  <Link key={p.logNo} href={`/blog/${p.logNo}`} className="group hb-bc">
                     {p.thumb && (
                       <div className="aspect-[16/10] overflow-hidden bg-hb-blue-soft">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={p.thumb} alt={p.title} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                        <img src={p.thumb} alt={p.title} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="hb-bc-img" />
                       </div>
                     )}
                     <div className="p-5 flex flex-col flex-1">
                       <div className="flex items-center justify-between mb-2.5">
-                        <span className="text-[10px] font-extrabold text-hb-blue bg-hb-blue-soft px-2 py-1 rounded-full tracking-wider">{p.catLabel}</span>
+                        <span className="hb-bc-cat">{p.catLabel}</span>
                         <time className="text-xs text-[var(--mute)]">{p.date.replace(/-/g, ".")}</time>
                       </div>
-                      <h3 className="font-extrabold text-[var(--ink)] text-base leading-tight mb-2 line-clamp-2 group-hover:text-hb-blue transition">{p.title}</h3>
-                      <p className="text-[13px] text-[var(--mute)] leading-relaxed line-clamp-3 flex-1">{p.excerpt}</p>
-                      <div className="text-[12px] font-bold text-hb-blue mt-4">전문 보기 →</div>
+                      <h3 className="hb-bc-t">{p.title}</h3>
+                      <p className="hb-bc-x">{p.excerpt}</p>
+                      <div className="hb-bc-m">전문 보기 →</div>
                     </div>
                   </Link>
                 ))}

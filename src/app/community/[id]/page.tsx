@@ -7,7 +7,7 @@ import { breadcrumbLd } from "@/lib/schema";
 import { metaDescription } from "@/lib/utils";
 import { CATS, OFFICIAL_NICK, RELATED, getCommunityPosts, kstDate, type Post } from "@/lib/community";
 import { naverPostByNo } from "@/data/naver-posts";
-import { businessId, site } from "@/data/site";
+import { businessId, ogBase, site } from "@/data/site";
 
 // 커뮤니티 글 한 편 = 주소 한 개. 게시판 한 장에 모든 글이 몰려 있으면 검색·AI 가 글 단위로 인용하지 못한다.
 // 빌드 시점 글로만 만든다(정적 배포). 새 글은 하루 3번 도는 재빌드에서 페이지가 생긴다.
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     description: metaDescription(d.q.content, "한별시스템 커뮤니티. 대구·경북 NAS·복합기·컴퓨터 질문과 현장 글."),
     alternates: { canonical: `/community/${id}/` },
     // openGraph: undefined 는 레이아웃 og(설명·이미지)까지 지운다. 사진 있을 때만 키를 둔다
-    ...(src?.thumb ? { openGraph: { images: [{ url: src.thumb }] } } : {}),
+    ...(src?.thumb ? { openGraph: { ...ogBase, images: [{ url: src.thumb }] } } : {}),
   };
 }
 

@@ -8,7 +8,7 @@ import { ChatWidget } from "@/components/ChatWidget";
 import { MobileBar } from "@/components/MobileBar";
 import { Reveal } from "@/components/Reveal";
 import { Analytics } from "@/components/Analytics";
-import { site } from "@/data/site";
+import { ogBase, site } from "@/data/site";
 import { siteGraph } from "@/lib/business-ld";
 
 export const metadata: Metadata = {
@@ -18,26 +18,16 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  // 구글은 쓰지 않는 칸이다. 전 페이지에 같은 말 54개가 실려 있어 실제 하는 일만 남겼다(2026-12-30)
   keywords: [
-    "기업 데이터 관리", "사내 AI", "온프레미스 AI", "사내 AI 구축", "NAS AI",
-    "시놀로지 NAS AI", "로컬 LLM 구축", "사내 문서 AI 검색", "데이터 백업 컨설팅",
-    "대구 나스", "대구 NAS 구축", "경북 NAS 구축", "시놀로지 나스", "대구 데이터 백업",
-    "대구 NAS 판매", "나스 판매", "시놀로지 나스 판매", "NAS 구입", "NAS 견적", "시놀로지 공식 대리점",
-    "DS925+ 설치", "DS1825+ 구축", "DS225+ 설치", "DS425+ 설치", "RS2421+ 구축",
-    "랜섬웨어 NAS", "NAS 복구", "NAS 하드 교체", "나스 이관", "NAS to NAS",
-    "대구 복합기렌탈", "복합기 렌탈", "성서공단 복합기렌탈", "달서구 복합기렌탈",
-    "대구 복사기렌탈", "프린터 렌탈", "전국 프린터 렌탈", "토너 교체",
-    "대구 컴퓨터수리", "달서구 컴퓨터수리", "성서공단 컴퓨터수리", "컴퓨터 렌탈", "데이터 복구",
-    "사무실 인터넷", "랜공사", "대구 랜공사", "네트워크 공사", "사무실 와이파이",
-    "경북 전산 유지관리", "영남 사무기기", "기업 IT 유지관리", "랜섬웨어 백업", "Synology", "한별시스템",
+    "한별시스템", "대구 NAS 구축", "대구 나스", "시놀로지 NAS", "NAS 수리", "데이터 백업",
+    "대구 컴퓨터 렌탈", "대구 컴퓨터 수리", "대구 복합기 렌탈", "프린터 임대", "대구 랜공사", "사내 AI 구축",
   ],
-  // 제목·설명·주소는 기본값에 두지 않는다. 두면 하위 페이지 전부가 홈 제목과 홈 주소를
+  // 제목·설명은 기본값에 두지 않는다. 두면 하위 페이지 전부가 홈 제목을
   // og 로 내보낸다(2026-11-14 확인, 392쪽). 없으면 각 페이지의 title·description 을 쓴다.
-  // 홈의 og 제목·설명·주소는 app/page.tsx 에서 준다.
+  // 홈의 og 제목·설명은 app/page.tsx 에서 준다. 주소는 ogBase 의 "./" 라서 페이지마다 자기 주소가 된다.
   openGraph: {
-    type: "website",
-    locale: "ko_KR",
-    siteName: site.name,
+    ...ogBase,
     images: [site.ogImage],
   },
   twitter: {

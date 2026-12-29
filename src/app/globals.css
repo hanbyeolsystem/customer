@@ -194,6 +194,12 @@ body {
   .hb-qlink  { @apply block bg-[var(--panel)] border border-[var(--line)] rounded-xl px-4 py-3 text-sm font-bold text-[var(--ink)] hover:border-hb-blue transition; }
   .hb-tag    { @apply inline-flex items-baseline gap-1 text-[12px] bg-hb-blue-soft text-hb-blue rounded-full px-3 py-1; }
   .hb-kicker { @apply text-[10px] font-extrabold text-hb-blue tracking-[.15em] mb-1; }  /* 카드 위 작은 라벨 */
-  .hb-fh     { @apply text-[11px] font-extrabold text-white tracking-[.18em] mb-3; }    /* 꼬리말 제목 */
+  .hb-fh     { @apply font-sans text-[11px] font-extrabold text-white tracking-[.18em] mb-3; }    /* 꼬리말 제목 */
+  .hb-bc     { @apply bg-[var(--panel)] border border-[var(--line)] rounded-2xl overflow-hidden hover:border-hb-blue hover:shadow-lg transition flex flex-col; }    /* 블로그 목록 카드(330장) */
+  .hb-bc-img { @apply w-full h-full object-cover group-hover:scale-105 transition duration-300; }
+  .hb-bc-cat { @apply text-[10px] font-extrabold text-hb-blue bg-hb-blue-soft px-2 py-1 rounded-full tracking-wider; }
+  .hb-bc-t   { @apply font-extrabold text-[var(--ink)] text-base leading-tight mb-2 line-clamp-2 group-hover:text-hb-blue transition; }
+  .hb-bc-x   { @apply text-[13px] text-[var(--mute)] leading-relaxed line-clamp-3 flex-1; }
+  .hb-bc-m   { @apply text-[12px] font-bold text-hb-blue mt-4; }
   .hb-soc    { @apply w-9 h-9 rounded-lg bg-white/5 hover:bg-hb-blue hover:text-white flex items-center justify-center transition; }
 }

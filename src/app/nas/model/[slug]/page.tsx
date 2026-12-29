@@ -88,7 +88,8 @@ export default async function NasModelPage({ params }: { params: Promise<{ slug:
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
+      // 금액이 없는 모델(별도 견적)은 Product 를 뺀다. offers 없는 Product 는 서치콘솔 오류가 된다
+      ...(m.price ? [{
         "@type": "Product",
         "@id": `${pageUrl}#product`,
         name: `시놀로지 ${m.model} NAS 구축(대구·경북)`,
@@ -99,25 +100,21 @@ export default async function NasModelPage({ params }: { params: Promise<{ slug:
         url: pageUrl,
         // 상품 리치결과 필수 항목. 실제 설치 현장 사진이 있으면 그것을, 없으면 대표 카드 이미지를 쓴다.
         image: cases.length ? cases.map((c) => `${site.url}${c.images[0]}`) : [`${site.url}/og.jpg`],
-        ...(m.price
-          ? {
-              offers: configs.map((c) => ({
-                "@type": "Offer",
-                name: `${m.model} + ${c.cap} ${c.count}개 + 출장 설치·설정교육`,
-                priceCurrency: "KRW",
-                price: c.net,
-                availability: "https://schema.org/InStock",
-                seller: { "@id": businessId },
-                priceSpecification: {
-                  "@type": "PriceSpecification",
-                  priceCurrency: "KRW",
-                  price: c.net,
-                  valueAddedTaxIncluded: false,
-                },
-              })),
-            }
-          : {}),
-      },
+        offers: configs.map((c) => ({
+          "@type": "Offer",
+          name: `${m.model} + ${c.cap} ${c.count}개 + 출장 설치·설정교육`,
+          priceCurrency: "KRW",
+          price: c.net,
+          availability: "https://schema.org/InStock",
+          seller: { "@id": businessId },
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            priceCurrency: "KRW",
+            price: c.net,
+            valueAddedTaxIncluded: false,
+          },
+        })),
+      }] : []),
       {
         "@type": "BreadcrumbList",
         "@id": `${pageUrl}#breadcrumb`,
@@ -135,7 +132,7 @@ export default async function NasModelPage({ params }: { params: Promise<{ slug:
   return (
     <>
       <JsonLd data={jsonLd} />
-      <JsonLd data={webPageLd({ path: `/nas/model/${m.slug}/`, name: `시놀로지 ${m.model} 설치`, mainEntityId: `${pageUrl}#product` })} />
+      <JsonLd data={webPageLd({ path: `/nas/model/${m.slug}/`, name: `시놀로지 ${m.model} 설치`, mainEntityId: m.price ? `${pageUrl}#product` : undefined })} />
       <PageHeader
         badge={`SYNOLOGY ${m.model} · ${m.bayLabel} ${m.form}`}
         title={`시놀로지 ${m.model} 설치`}

@@ -52,7 +52,7 @@ export function Footer() {
 
           {/* 서비스 */}
           <div>
-            <h4 className="hb-fh">서비스</h4>
+            <h2 className="hb-fh">서비스</h2>
             <ul className="space-y-2 text-sm">
               <li><Link href="/ai" className="hover:text-white transition">사내 AI 구축</Link></li>
               <li><Link href="/nas" className="hover:text-white transition">NAS 구축</Link></li>
@@ -72,7 +72,7 @@ export function Footer() {
 
           {/* 고객 지원 */}
           <div>
-            <h4 className="hb-fh">고객 지원</h4>
+            <h2 className="hb-fh">고객 지원</h2>
             <ul className="space-y-2 text-sm">
               <li><Link href="/support/remote" className="hover:text-white transition">원격 지원</Link></li>
               <li><Link href="/support/drivers" className="hover:text-white transition">드라이버 다운로드</Link></li>
@@ -90,7 +90,7 @@ export function Footer() {
 
           {/* 연락처 */}
           <div>
-            <h4 className="hb-fh">연락처</h4>
+            <h2 className="hb-fh">연락처</h2>
             <ul className="space-y-2 text-sm">
               <li>
                 <a href={site.phone.mainHref} className="inline-flex items-center gap-2 hover:text-white transition">

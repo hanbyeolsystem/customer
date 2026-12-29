@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { JsonLd } from "@/components/JsonLd";
 import { caseBySlug, caseStudies } from "@/data/cases";
 import { areaFromText } from "@/data/areas";
-import { businessId, site } from "@/data/site";
+import { businessId, ogBase, site } from "@/data/site";
 import { FaqSection } from "@/components/FaqSection";
 import { AnswerBlock } from "@/components/AnswerBlock";
 import { GoogleReviewNote } from "@/components/GoogleReviewNote";
@@ -91,7 +91,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${c.title} - 구축 사례`,
     description: metaDescription([c.summary, `${c.title.replace(/\s*-\s*/g, ", ")}.`], `${c.region} ${c.industry}, 한별시스템 실제 시공 기록.`),
     alternates: { canonical: `/cases/${slug}/` },
-    openGraph: { images: [{ url: c.images[0] }] },
+    openGraph: { ...ogBase, images: [{ url: c.images[0] }] },
   };
 }
 
@@ -104,7 +104,9 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ slu
   // 순환 배정: 앞 3개만 고르면 그 3건만 내부 링크를 받고 나머지 사례가 고립된다
   const sameCat = caseStudies.filter((x) => x.category === c.category);
   const at = sameCat.findIndex((x) => x.slug === c.slug);
-  const related = [...sameCat.slice(at + 1), ...sameCat.slice(0, at)].slice(0, 3);
+  // 마지막 한 칸은 전체 순서의 다음 사례. 분류에 혼자뿐인 사례(프로젝터)도 링크를 받는다
+  const next = caseStudies[(caseStudies.indexOf(c) + 1) % caseStudies.length];
+  const related = [...new Set([...[...sameCat.slice(at + 1), ...sameCat.slice(0, at)].slice(0, 2), next])];
   const area = areaFromText(c.region + " " + c.title);
 
   // 사례는 회사가 수행한 작업 기록이므로 CreativeWork 로 두고, 회사는 @id 참조만 한다.

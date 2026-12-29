@@ -1,5 +1,8 @@
 // 한별시스템 사이트 전역 콘텐츠 - 수정만으로 사이트 유지보수 가능
 
+/** 공유(og) 공통 칸. openGraph 를 따로 주는 페이지는 레이아웃 값이 통째로 지워지므로 이걸 펼쳐 넣는다. "./" = 그 페이지 자기 주소. */
+export const ogBase = { type: "website", locale: "ko_KR", siteName: "한별시스템", url: "./" } as const;
+
 export const site = {
   name: "한별시스템",
   // 영문 상호는 화면(꼬리말 저작권 줄)과 스키마가 같은 표기 하나를 쓴다(2026-12-12)

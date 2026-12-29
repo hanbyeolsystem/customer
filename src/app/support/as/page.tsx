@@ -11,7 +11,7 @@ import { SupplyNotice } from "@/components/SupplyNotice";
 // 페이지 자체를 "use client" 로 만들면 metadata 를 못 내보내 Search Console 이 "중복 페이지"로 거르므로 서버로 둔다.
 export const metadata: Metadata = {
   title: "AS 접수",
-  description: "복합기·프린터·컴퓨터·NAS 고장 접수. 제품과 증상을 남기시면 1영업일 내 회신드립니다. NAS·서버는 대구·경북, 컴퓨터·프린터는 대구로 출장합니다.",
+  description: "복합기·프린터·컴퓨터·NAS 고장 접수. 증상을 남기시면 1영업일 내 회신드립니다. NAS·서버는 대구·경북, 컴퓨터·프린터는 대구 출장.",
   alternates: { canonical: "/support/as/" },
 };
 

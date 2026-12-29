@@ -44,6 +44,7 @@ export default function RaidCalculatorPage() {
 
       <section className="py-10 lg:py-14 bg-[var(--bg)]">
         <div className="max-w-[1100px] mx-auto px-5 lg:px-6">
+          <h2 className="sr-only">RAID 용량 계산</h2>
           <RaidCalculator />
         </div>
       </section>

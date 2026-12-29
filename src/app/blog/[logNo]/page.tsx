@@ -8,7 +8,7 @@ import { AnswerBlock } from "@/components/AnswerBlock";
 import { naverPosts, naverPostByNo, naverCats, indexedBlogPosts } from "@/data/naver-posts";
 import { caseBySlug } from "@/data/cases";
 import { areaFromText } from "@/data/areas";
-import { businessId, site } from "@/data/site";
+import { businessId, ogBase, site } from "@/data/site";
 import { breadcrumbLd, isoDateTime } from "@/lib/schema";
 
 // 네이버 블로그에서 가져온 글(scripts/naver-import.mjs). 본문·사진 전문을 사이트 안에 둔다.
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ logNo: st
     ),
     alternates: { canonical: `/blog/${logNo}/` },
     // openGraph: undefined 를 넣으면 레이아웃 og(설명·이미지)까지 지워진다. 사진 있을 때만 키를 둔다
-    ...(p.thumb ? { openGraph: { images: [{ url: p.thumb }] } } : {}),
+    ...(p.thumb ? { openGraph: { ...ogBase, images: [{ url: p.thumb }] } } : {}),
     // 네이버 원문 사본은 검색 제외. robots.txt 로 막지 않는다(막으면 이 noindex 를 못 읽는다)
     ...(indexedBlogPosts.has(logNo) ? {} : { robots: { index: false, follow: true } }),
   };
