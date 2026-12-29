@@ -125,6 +125,8 @@ body {
 /* 스크롤 나타나기 (Reveal.tsx). html.hb-js 가 있을 때만 숨겼다가 .is-in 에서 보인다 */
 .hb-js [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
 .hb-js [data-reveal].is-in { opacity: 1; transform: none; }
+/* 구글봇은 창을 페이지 길이(1만px 안팎)로 늘려 그린다. 그때 첫 화면이 창을 다 채워 아래 글이 숨은 채 남지 않게 한다. 실제 기기에는 없는 높이다 */
+@media (min-height: 4000px) { .hb-slide-hero { min-height: 900px; } .hb-js [data-reveal] { opacity: 1; transform: none; } }
 
 /* 사진 위 글씨 보호용 - 위는 옅게, 아래는 진하게. 글로우·격자 없음 */
 .hb-photo-veil {
