@@ -161,7 +161,7 @@ export function Footer() {
               <ThemeToggle />
             </div>
           </div>
-          <div className="text-center text-slate-600 mt-4">© 2026 {site.nameEn}. All rights reserved.</div>
+          <div className="text-center text-slate-600 mt-4">© 2027 {site.nameEn}. All rights reserved.</div>
         </div>
       </div>
     </footer>
