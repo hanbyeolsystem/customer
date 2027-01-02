@@ -20,7 +20,7 @@ export function Hero() {
 
       <div className="relative flex-1 flex flex-col justify-end max-w-6xl w-full mx-auto px-5 lg:px-8 pt-28 pb-[5.5rem] lg:pb-12">
         <p className="hb-rise text-[12px] lg:text-[13px] font-semibold tracking-[.12em] text-white/70 mb-5 lg:mb-7">
-          대구·경북 기업 전산 18년
+          대구·경북 기업 전산 19년
         </p>
 
         <h1 className="hb-rise text-[38px] sm:text-[52px] lg:text-[76px] leading-[1.12] tracking-[-0.01em] mb-6 lg:mb-8 max-w-4xl" style={{ animationDelay: "80ms" }}>
@@ -31,7 +31,7 @@ export function Hero() {
         <p className="hb-rise text-[16px] lg:text-[19px] text-white/85 leading-relaxed max-w-xl mb-8 lg:mb-10" style={{ animationDelay: "160ms" }}>
           {/* 첫 문장에 지역+업종(대구 NAS 구축·컴퓨터 렌탈). h1 은 포지셔닝 표어라 그대로 둔다(2026-12-12 구글 AI 점검) */}
           대구 NAS 구축·컴퓨터 렌탈·복합기 임대를 한 회사에서 합니다.
-          대구·경북 500곳 넘는 거래처의 자료를 {site.name}이 18년째 맡고 있어요.
+          대구·경북 500곳 넘는 거래처의 자료를 {site.name}이 19년째 맡고 있어요.
           백업, 사내 AI 도입, 전산 유지관리도 같이 봅니다.
         </p>
 
