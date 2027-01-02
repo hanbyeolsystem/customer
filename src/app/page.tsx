@@ -6,6 +6,7 @@ import { RaidSlide } from "@/components/sections/RaidSlide";
 import { CaseStudies } from "@/components/sections/CaseStudies";
 import { RentalShop } from "@/components/sections/RentalShop";
 import { BlogFeed } from "@/components/sections/BlogFeed";
+import { HomeFaq } from "@/components/sections/HomeFaq";
 import { PushOptIn } from "@/components/PushOptIn";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
@@ -44,6 +45,7 @@ export default function Home() {
       <RentalShop />
       <QuickService />
       <BlogFeed />
+      <HomeFaq />
       <PushOptIn />
     </>
   );

@@ -53,9 +53,14 @@ export function PageHeader({
           {title}
           {/* badge 는 h1 안에 둔다(2026-12-06): 제목이 표어라 검색어("대구 NAS 구축")가 h1 에 없었다. 모양은 그대로. */}
           {badge && (
-            <span className="block mt-2.5 font-mono text-[11px] font-semibold leading-normal text-hb-blue-light/85 tracking-[.2em] drop-shadow-none">
-              {badge}
-            </span>
+            <>
+              {/* 제목과 badge 사이에 공백 문자 하나를 넣는다(2027-01-02). span 이 block 이라 화면은 그대로이고,
+                  검색엔진이 "제목badge"처럼 붙여 읽지 않는다. */}
+              {" "}
+              <span className="block mt-2.5 font-mono text-[11px] font-semibold leading-normal text-hb-blue-light/85 tracking-[.2em] drop-shadow-none">
+                {badge}
+              </span>
+            </>
           )}
         </h1>
         {description && (
