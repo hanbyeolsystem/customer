@@ -112,3 +112,9 @@ Sitemap: https://xn--bm3bm1i1e348cgwe.kr/sitemap.xml
 
 # Daum 웹마스터도구 소유 확인
 #DaumWebMasterTool:7e59ee72438772c5d2615a872696b275429631754958d08536c5d033c231b419:cRG2DGEIEuBQ4uDiMLEb1w==
+
+Sitemap: https://xn--bm3bm1i1e348cgwe.kr/rss.xml
+
+# AI 안내 문서
+# 요약: https://xn--bm3bm1i1e348cgwe.kr/llms.txt
+# 전체: https://xn--bm3bm1i1e348cgwe.kr/llms-full.txt
